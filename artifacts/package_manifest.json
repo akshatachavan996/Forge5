@@ -5,32 +5,32 @@
     {
       "id": "F001",
       "package_generated": true,
-      "patch": "D:\\Forge5\\tasks\\task_01\\solution\\solution.patch",
-      "recorded_evidence": "10 passed, 0 failed in the initial feature-test log; repeatable execution remains unresolved."
+      "patch": "tasks/task_01/solution/solution.patch",
+      "recorded_evidence": "10 passed, 0 failed in recorded direct execution; repeatability remains unresolved."
     },
     {
       "id": "F002",
       "package_generated": true,
-      "patch": "D:\\Forge5\\tasks\\task_02\\solution\\solution.patch",
-      "recorded_evidence": "9 passed, 0 failed; executable returned exit code 0."
+      "patch": "tasks/task_02/solution/solution.patch",
+      "recorded_evidence": "9 passed, 0 failed; recorded direct execution returned exit code 0."
     },
     {
       "id": "F003",
       "package_generated": true,
-      "patch": "D:\\Forge5\\tasks\\task_03\\solution\\solution.patch",
-      "recorded_evidence": "Execution result not yet confirmed."
+      "patch": "tasks/task_03/solution/solution.patch",
+      "recorded_evidence": "6 passed, 0 failed; see artifacts/f003_results.txt."
     },
     {
       "id": "F004",
       "package_generated": true,
-      "patch": "D:\\Forge5\\tasks\\task_04\\solution\\solution.patch",
-      "recorded_evidence": "Execution result not yet confirmed."
+      "patch": "tasks/task_04/solution/solution.patch",
+      "recorded_evidence": "5 passed, 0 failed; see artifacts/f004_results.txt."
     },
     {
       "id": "F005",
       "package_generated": true,
-      "patch": "D:\\Forge5\\tasks\\task_05\\solution\\solution.patch",
-      "recorded_evidence": "Execution result not yet confirmed."
+      "patch": "tasks/task_05/solution/solution.patch",
+      "recorded_evidence": "5 passed, 0 failed; see artifacts/f005_results.txt."
     }
   ]
 }
