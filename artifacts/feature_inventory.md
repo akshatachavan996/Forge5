@@ -1,263 +1,259 @@
 # Forge5 Feature Inventory
 
 - Repository: open-source-parsers/jsoncpp
+- Source checkout: `vendor/jsoncpp`
 - Base commit: `93acc7b155048f1a66c43235cc205519f1e7a6ea`
-- Working tree: modified
+- Working tree: clean
 
 ## File counts
 
-- public_headers: 15
-- implementation_sources: 17
-- test_source_files: 10
-- api_declaration_matches: 86
-- setting_matches: 243
-- cmake_test_configuration_matches: 20
+- public_headers: 10
+- implementation_sources: 7
+- test_source_files: 5
+- api_declaration_matches: 80
+- setting_matches: 238
+- cmake_test_configuration_matches: 10
 
 ## Existing reader/writer settings
 
-- `bool allowComments_{true};` — `include\json\json_features.h:45`
-- `* \param      collectComments \c true to collect comment and allow writing` — `include\json\reader.h:70`
-- `*                             if Features::allowComments_ is \c false.` — `include\json\reader.h:73`
-- `bool collectComments = true);` — `include\json\reader.h:78`
-- `* \param      collectComments \c true to collect comment and allow writing` — `include\json\reader.h:92`
-- `*                             if Features::allowComments_ is \c false.` — `include\json\reader.h:95`
-- `bool collectComments = true);` — `include\json\reader.h:100`
-- `bool parse(IStream& is, Value& root, bool collectComments = true);` — `include\json\reader.h:104`
-- `bool collectComments_{};` — `include\json\reader.h:243`
-- `*   builder["collectComments"] = false;` — `include\json\reader.h:311`
-- `* - `"collectComments": false or true`` — `include\json\reader.h:324`
-- `*     if allowComments is false.` — `include\json\reader.h:327`
-- `* - `"allowComments": false or true`` — `include\json\reader.h:328`
-- `* - `"stackLimit": integer`` — `include\json\reader.h:341`
-- `*   - Exceeding stackLimit (recursive depth of `readValue()`) will cause an` — `include\json\reader.h:342`
-- `* - `"failIfExtra": false or true`` — `include\json\reader.h:346`
-- `/** \brief Type of precision for formatting of real values.` — `include\json\value.h:140`
-- `/// Default precision for real value for string representation.` — `include\json\value.h:260`
-- `*   builder["commentStyle"] = "None";` — `include\json\writer.h:82`
-- `*   builder["indentation"] = "   ";  // or whatever you like` — `include\json\writer.h:83`
-- `*  - "commentStyle": "None" or "All"` — `include\json\writer.h:96`
-- `*  - "indentation":  "<anything>".` — `include\json\writer.h:97`
-- `*  - "dropNullPlaceholders": false or true` — `include\json\writer.h:101`
-- `*  - "useSpecialFloats": false or true` — `include\json\writer.h:106`
-- `*  - "precision": int` — `include\json\writer.h:110`
-- `*  - Number of precision digits for formatting of real values.` — `include\json\writer.h:111`
-- `*  - "precisionType": "significant"(default) or "decimal"` — `include\json\writer.h:112`
-- `*  - Type of precision for formatting of real values.` — `include\json\writer.h:113`
-- `*  - "emitUTF8": false or true` — `include\json\writer.h:114`
-- `void dropNullPlaceholders();` — `include\json\writer.h:183`
-- `bool dropNullPlaceholders_{false};` — `include\json\writer.h:195`
-- `* \param indentation Each level will be indented by this amount extra.` — `include\json\writer.h:301`
-- `StyledStreamWriter(String indentation = "\t");` — `include\json\writer.h:303`
-- `String indentation_;` — `include\json\writer.h:335`
-- `double value, unsigned int precision = Value::defaultRealPrecision,` — `include\json\writer.h:350`
-- `PrecisionType precisionType = PrecisionType::significantDigits);` — `include\json\writer.h:351`
-- `builder.settings_["allowComments"] = features.allowComments_;` — `src\jsontestrunner\main.cpp:135`
-- `builder["allowComments"] = false;` — `src\lib_json\json_lines.cpp:36`
-- `builder["collectComments"] = false;` — `src\lib_json\json_lines.cpp:37`
-- `builder["failIfExtra"] = true;` — `src\lib_json\json_lines.cpp:38`
-- `builder["indentation"] = "";` — `src\lib_json\json_lines.cpp:64`
-- `builder["commentStyle"] = "None";` — `src\lib_json\json_lines.cpp:65`
-- `static size_t const stackLimit_g =` — `src\lib_json\json_reader.cpp:45`
-- `features.allowComments_ = false;` — `src\lib_json\json_reader.cpp:61`
-- `bool collectComments) {` — `src\lib_json\json_reader.cpp:83`
-- `return parse(begin, end, root, collectComments);` — `src\lib_json\json_reader.cpp:87`
-- `bool Reader::parse(std::istream& is, Value& root, bool collectComments) {` — `src\lib_json\json_reader.cpp:90`
-- `collectComments);` — `src\lib_json\json_reader.cpp:94`
-- `bool collectComments) {` — `src\lib_json\json_reader.cpp:98`
-- `if (!features_.allowComments_) {` — `src\lib_json\json_reader.cpp:99`
-- `collectComments = false;` — `src\lib_json\json_reader.cpp:100`
-- `collectComments_ = collectComments;` — `src\lib_json\json_reader.cpp:105`
-- `if (collectComments_ && !commentsBefore_.empty())` — `src\lib_json\json_reader.cpp:118`
-- `if (nodes_.size() > stackLimit_g)` — `src\lib_json\json_reader.cpp:141`
-- `throwRuntimeError("Exceeded stackLimit in readValue().");` — `src\lib_json\json_reader.cpp:143`
-- `if (collectComments_ && !commentsBefore_.empty()) {` — `src\lib_json\json_reader.cpp:153`
-- `if (collectComments_) {` — `src\lib_json\json_reader.cpp:210`
-- `if (features_.allowComments_) {` — `src\lib_json\json_reader.cpp:220`
-- `if (collectComments_) {` — `src\lib_json\json_reader.cpp:331`
-- `assert(collectComments_);` — `src\lib_json\json_reader.cpp:364`
-- `bool allowComments_;` — `src\lib_json\json_reader.cpp:855`
-- `bool failIfExtra_;` — `src\lib_json\json_reader.cpp:861`
-- `size_t stackLimit_;` — `src\lib_json\json_reader.cpp:865`
-- `bool collectComments = true);` — `src\lib_json\json_reader.cpp:882`
-- `bool collectComments_ = false;` — `src\lib_json\json_reader.cpp:980`
-- `bool collectComments) {` — `src\lib_json\json_reader.cpp:1006`
-- `if (!features_.allowComments_) {` — `src\lib_json\json_reader.cpp:1007`
-- `collectComments = false;` — `src\lib_json\json_reader.cpp:1008`
-- `collectComments_ = collectComments;` — `src\lib_json\json_reader.cpp:1013`
-- `if (features_.failIfExtra_ && (token.type_ != tokenEndOfStream)) {` — `src\lib_json\json_reader.cpp:1029`
-- `if (collectComments_ && !commentsBefore_.empty())` — `src\lib_json\json_reader.cpp:1033`
-- `if (nodes_.size() > features_.stackLimit_) {` — `src\lib_json\json_reader.cpp:1053`
-- `throwRuntimeError("Exceeded stackLimit in readValue().");` — `src\lib_json\json_reader.cpp:1055`
-- `"Exceeded stackLimit for nested object and/or array values.", token);` — `src\lib_json\json_reader.cpp:1062`
-- `if (collectComments_ && !commentsBefore_.empty()) {` — `src\lib_json\json_reader.cpp:1068`
-- `if (collectComments_) {` — `src\lib_json\json_reader.cpp:1143`
-- `if (features_.allowComments_) {` — `src\lib_json\json_reader.cpp:1154`
-- `if (!features_.allowComments_)` — `src\lib_json\json_reader.cpp:1290`
-- `if (collectComments_) {` — `src\lib_json\json_reader.cpp:1339`
-- `assert(collectComments_);` — `src\lib_json\json_reader.cpp:1382`
-- `OurCharReader(bool collectComments, OurFeatures const& features)` — `src\lib_json\json_reader.cpp:1904`
-- `std::unique_ptr<OurImpl>(new OurImpl(collectComments, features))) {}` — `src\lib_json\json_reader.cpp:1906`
-- `OurImpl(bool collectComments, OurFeatures const& features)` — `src\lib_json\json_reader.cpp:1911`
-- `: collectComments_(collectComments), reader_(features) {}` — `src\lib_json\json_reader.cpp:1912`
-- `bool ok = reader_.parse(beginDoc, endDoc, *root, collectComments_);` — `src\lib_json\json_reader.cpp:1916`
-- `bool const collectComments_;` — `src\lib_json\json_reader.cpp:1929`
-- `bool collectComments = settings_["collectComments"].asBool();` — `src\lib_json\json_reader.cpp:1937`
-- `features.allowComments_ = settings_["allowComments"].asBool();` — `src\lib_json\json_reader.cpp:1939`
-- `features.stackLimit_ = static_cast<size_t>(settings_["stackLimit"].asUInt());` — `src\lib_json\json_reader.cpp:1949`
-- `features.failIfExtra_ = settings_["failIfExtra"].asBool();` — `src\lib_json\json_reader.cpp:1950`
-- `return new OurCharReader(collectComments, features);` — `src\lib_json\json_reader.cpp:1954`
-- `"collectComments",` — `src\lib_json\json_reader.cpp:1959`
-- `"allowComments",` — `src\lib_json\json_reader.cpp:1960`
-- `"stackLimit",` — `src\lib_json\json_reader.cpp:1966`
-- `"failIfExtra",` — `src\lib_json\json_reader.cpp:1967`
-- `(*settings)["allowComments"] = false;` — `src\lib_json\json_reader.cpp:1990`
-- `(*settings)["stackLimit"] = 256;` — `src\lib_json\json_reader.cpp:1996`
-- `(*settings)["failIfExtra"] = true;` — `src\lib_json\json_reader.cpp:1997`
-- `(*settings)["collectComments"] = true;` — `src\lib_json\json_reader.cpp:2006`
-- `(*settings)["allowComments"] = true;` — `src\lib_json\json_reader.cpp:2007`
-- `(*settings)["stackLimit"] = 256;` — `src\lib_json\json_reader.cpp:2013`
-- `(*settings)["failIfExtra"] = false;` — `src\lib_json\json_reader.cpp:2014`
-- `(*settings)["allowComments"] = false;` — `src\lib_json\json_reader.cpp:2023`
-- `(*settings)["stackLimit"] = 256;` — `src\lib_json\json_reader.cpp:2029`
-- `(*settings)["failIfExtra"] = true;` — `src\lib_json\json_reader.cpp:2030`
-- `// The casts can lose precision, but we are looking only for` — `src\lib_json\json_value.cpp:88`
-- `// Always discard trailing newline, to aid indentation.` — `src\lib_json\json_value.cpp:1541`
-- `String valueToString(double value, bool useSpecialFloats,` — `src\lib_json\json_writer.cpp:64`
-- `unsigned int precision, PrecisionType precisionType) {` — `src\lib_json\json_writer.cpp:65`
-- `return useSpecialFloats ? "NaN" : "null";` — `src\lib_json\json_writer.cpp:71`
-- `return useSpecialFloats ? "-Infinity" : "-1e+9999";` — `src\lib_json\json_writer.cpp:73`
-- `return useSpecialFloats ? "Infinity" : "1e+9999";` — `src\lib_json\json_writer.cpp:74`
-- `(precisionType == PrecisionType::significantDigits) ? "%.*g" : "%.*f",` — `src\lib_json\json_writer.cpp:81`
-- `precision, value);` — `src\lib_json\json_writer.cpp:82`
-- `if (precisionType == PrecisionType::decimalPlaces) {` — `src\lib_json\json_writer.cpp:102`
-- `buffer.erase(fixZerosInTheEnd(buffer.begin(), buffer.end(), precision),` — `src\lib_json\json_writer.cpp:103`
-- `String valueToString(double value, unsigned int precision,` — `src\lib_json\json_writer.cpp:111`
-- `PrecisionType precisionType) {` — `src\lib_json\json_writer.cpp:112`
-- `return valueToString(value, false, precision, precisionType);` — `src\lib_json\json_writer.cpp:113`
-- `bool emitUTF8 = false) {` — `src\lib_json\json_writer.cpp:214`
-- `if (emitUTF8) {` — `src\lib_json\json_writer.cpp:260`
-- `void FastWriter::dropNullPlaceholders() { dropNullPlaceholders_ = true; }` — `src\lib_json\json_writer.cpp:311`
-- `if (!dropNullPlaceholders_)` — `src\lib_json\json_writer.cpp:326`
-- `StyledStreamWriter::StyledStreamWriter(String indentation)` — `src\lib_json\json_writer.cpp:591`
-- `: document_(nullptr), indentation_(std::move(indentation)),` — `src\lib_json\json_writer.cpp:592`
-- `void StyledStreamWriter::indent() { indentString_ += indentation_; }` — `src\lib_json\json_writer.cpp:765`
-- `assert(indentString_.size() >= indentation_.size());` — `src\lib_json\json_writer.cpp:768`
-- `indentString_.resize(indentString_.size() - indentation_.size());` — `src\lib_json\json_writer.cpp:769`
-- `BuiltStyledStreamWriter(String indentation, CommentStyle::Enum cs,` — `src\lib_json\json_writer.cpp:821`
-- `String endingLineFeedSymbol, bool useSpecialFloats,` — `src\lib_json\json_writer.cpp:823`
-- `bool emitUTF8, unsigned int precision,` — `src\lib_json\json_writer.cpp:824`
-- `PrecisionType precisionType);` — `src\lib_json\json_writer.cpp:825`
-- `String indentation_;` — `src\lib_json\json_writer.cpp:846`
-- `bool useSpecialFloats_ : 1;` — `src\lib_json\json_writer.cpp:853`
-- `bool emitUTF8_ : 1;` — `src\lib_json\json_writer.cpp:854`
-- `unsigned int precision_;` — `src\lib_json\json_writer.cpp:855`
-- `PrecisionType precisionType_;` — `src\lib_json\json_writer.cpp:856`
-- `String indentation, CommentStyle::Enum cs, String colonSymbol,` — `src\lib_json\json_writer.cpp:859`
-- `String nullSymbol, String endingLineFeedSymbol, bool useSpecialFloats,` — `src\lib_json\json_writer.cpp:860`
-- `bool emitUTF8, unsigned int precision, PrecisionType precisionType)` — `src\lib_json\json_writer.cpp:861`
-- `: rightMargin_(74), indentation_(std::move(indentation)), cs_(cs),` — `src\lib_json\json_writer.cpp:862`
-- `useSpecialFloats_(useSpecialFloats), emitUTF8_(emitUTF8),` — `src\lib_json\json_writer.cpp:866`
-- `precision_(precision), precisionType_(precisionType) {}` — `src\lib_json\json_writer.cpp:867`
-- `pushValue(valueToString(value.asDouble(), useSpecialFloats_, precision_,` — `src\lib_json\json_writer.cpp:895`
-- `precisionType_));` — `src\lib_json\json_writer.cpp:896`
-- `valueToQuotedStringN(str, static_cast<size_t>(end - str), emitUTF8_));` — `src\lib_json\json_writer.cpp:905`
-- `valueToQuotedStringN(name.data(), name.length(), emitUTF8_));` — `src\lib_json\json_writer.cpp:929`
-- `if (!indentation_.empty())` — `src\lib_json\json_writer.cpp:982`
-- `*sout_ << ((!indentation_.empty()) ? ", " : ",");` — `src\lib_json\json_writer.cpp:986`
-- `if (!indentation_.empty())` — `src\lib_json\json_writer.cpp:989`
-- `if (!indentation_.empty()) {` — `src\lib_json\json_writer.cpp:1036`
-- `void BuiltStyledStreamWriter::indent() { indentString_ += indentation_; }` — `src\lib_json\json_writer.cpp:1049`
-- `assert(indentString_.size() >= indentation_.size());` — `src\lib_json\json_writer.cpp:1052`
-- `indentString_.resize(indentString_.size() - indentation_.size());` — `src\lib_json\json_writer.cpp:1053`
-- `const String indentation = settings_["indentation"].asString();` — `src\lib_json\json_writer.cpp:1105`
-- `const String cs_str = settings_["commentStyle"].asString();` — `src\lib_json\json_writer.cpp:1106`
-- `const String pt_str = settings_["precisionType"].asString();` — `src\lib_json\json_writer.cpp:1107`
-- `const bool dnp = settings_["dropNullPlaceholders"].asBool();` — `src\lib_json\json_writer.cpp:1109`
-- `const bool usf = settings_["useSpecialFloats"].asBool();` — `src\lib_json\json_writer.cpp:1110`
-- `const bool emitUTF8 = settings_["emitUTF8"].asBool();` — `src\lib_json\json_writer.cpp:1111`
-- `unsigned int pre = settings_["precision"].asUInt();` — `src\lib_json\json_writer.cpp:1112`
-- `throwRuntimeError("commentStyle must be 'All' or 'None'");` — `src\lib_json\json_writer.cpp:1119`
-- `PrecisionType precisionType(significantDigits);` — `src\lib_json\json_writer.cpp:1121`
-- `precisionType = PrecisionType::significantDigits;` — `src\lib_json\json_writer.cpp:1123`
-- `precisionType = PrecisionType::decimalPlaces;` — `src\lib_json\json_writer.cpp:1125`
-- `throwRuntimeError("precisionType must be 'significant' or 'decimal'");` — `src\lib_json\json_writer.cpp:1127`
-- `} else if (indentation.empty()) {` — `src\lib_json\json_writer.cpp:1132`
-- `return new BuiltStyledStreamWriter(indentation, cs, colonSymbol, nullSymbol,` — `src\lib_json\json_writer.cpp:1142`
-- `endingLineFeedSymbol, usf, emitUTF8, pre,` — `src\lib_json\json_writer.cpp:1143`
-- `precisionType);` — `src\lib_json\json_writer.cpp:1144`
-- `"indentation",` — `src\lib_json\json_writer.cpp:1149`
-- `"commentStyle",` — `src\lib_json\json_writer.cpp:1150`
-- `"dropNullPlaceholders",` — `src\lib_json\json_writer.cpp:1152`
-- `"useSpecialFloats",` — `src\lib_json\json_writer.cpp:1153`
-- `"emitUTF8",` — `src\lib_json\json_writer.cpp:1154`
-- `"precision",` — `src\lib_json\json_writer.cpp:1155`
-- `"precisionType",` — `src\lib_json\json_writer.cpp:1156`
-- `(*settings)["commentStyle"] = "All";` — `src\lib_json\json_writer.cpp:1176`
-- `(*settings)["indentation"] = "\t";` — `src\lib_json\json_writer.cpp:1177`
-- `(*settings)["dropNullPlaceholders"] = false;` — `src\lib_json\json_writer.cpp:1179`
-- `(*settings)["useSpecialFloats"] = false;` — `src\lib_json\json_writer.cpp:1180`
-- `(*settings)["emitUTF8"] = false;` — `src\lib_json\json_writer.cpp:1181`
-- `(*settings)["precision"] = 17;` — `src\lib_json\json_writer.cpp:1182`
-- `(*settings)["precisionType"] = "significant";` — `src\lib_json\json_writer.cpp:1183`
-- `builder.settings_["failIfExtra"] = (hash_settings & (1 << 0)) != 0;` — `src\test_lib_json\fuzz.cpp:29`
-- `builder.settings_["allowComments"] = (hash_settings & (1 << 1)) != 0;` — `src\test_lib_json\fuzz.cpp:30`
-- `builder.settings_["collectComments"] = (hash_settings & (1 << 9)) != 0;` — `src\test_lib_json\fuzz.cpp:39`
-- `builder.settings_["stackLimit"] = (hash_settings >> 16) & 0x3FF;` — `src\test_lib_json\fuzz.cpp:44`
-- `b.settings_["indentation"] = "";` — `src\test_lib_json\main.cpp:565`
-- `wbuilder.settings_["commentStyle"] = "All";` — `src\test_lib_json\main.cpp:2073`
-- `b.settings_["useSpecialFloats"] = true;` — `src\test_lib_json\main.cpp:2206`
-- `JSONTEST_FIXTURE_LOCAL(ValueTest, precision) {` — `src\test_lib_json\main.cpp:2224`
-- `b.settings_["precision"] = 5;` — `src\test_lib_json\main.cpp:2226`
-- `b.settings_["precision"] = 1;` — `src\test_lib_json\main.cpp:2243`
-- `b.settings_["precision"] = 17;` — `src\test_lib_json\main.cpp:2248`
-- `b.settings_["precision"] = 24;` — `src\test_lib_json\main.cpp:2254`
-- `b.settings_["precision"] = 5;` — `src\test_lib_json\main.cpp:2260`
-- `b.settings_["precisionType"] = "decimal";` — `src\test_lib_json\main.cpp:2261`
-- `b.settings_["precision"] = 1;` — `src\test_lib_json\main.cpp:2267`
-- `b.settings_["precisionType"] = "decimal";` — `src\test_lib_json\main.cpp:2268`
-- `b.settings_["precision"] = 0;` — `src\test_lib_json\main.cpp:2274`
-- `b.settings_["precisionType"] = "decimal";` — `src\test_lib_json\main.cpp:2275`
-- `b.settings_["precision"] = 1;` — `src\test_lib_json\main.cpp:2281`
-- `b.settings_["precisionType"] = "decimal";` — `src\test_lib_json\main.cpp:2282`
-- `b.settings_["precision"] = 0;` — `src\test_lib_json\main.cpp:2288`
-- `b.settings_["precisionType"] = "decimal";` — `src\test_lib_json\main.cpp:2289`
-- `b.settings_["precision"] = 0;` — `src\test_lib_json\main.cpp:2295`
-- `b.settings_["precisionType"] = "decimal";` — `src\test_lib_json\main.cpp:2296`
-- `b.settings_["precision"] = 10;` — `src\test_lib_json\main.cpp:2302`
-- `b.settings_["precisionType"] = "decimal";` — `src\test_lib_json\main.cpp:2303`
-- `JSONTEST_FIXTURE_LOCAL(FastWriterTest, dropNullPlaceholders) {` — `src\test_lib_json\main.cpp:2394`
-- `writer.dropNullPlaceholders();` — `src\test_lib_json\main.cpp:2399`
-- `wb.settings_["commentStyle"] = "None";` — `src\test_lib_json\main.cpp:2806`
-- `// When wb.settings_["commentStyle"] = "None", the effect of` — `src\test_lib_json\main.cpp:2808`
-- `JSONTEST_FIXTURE_LOCAL(StreamWriterTest, dropNullPlaceholders) {` — `src\test_lib_json\main.cpp:2849`
-- `b.settings_["dropNullPlaceholders"] = false;` — `src\test_lib_json\main.cpp:2852`
-- `b.settings_["dropNullPlaceholders"] = true;` — `src\test_lib_json\main.cpp:2854`
-- `b.settings_["indentation"] = "";` — `src\test_lib_json\main.cpp:2863`
-- `JSONTEST_FIXTURE_LOCAL(StreamWriterTest, indentation) {` — `src\test_lib_json\main.cpp:2873`
-- `b.settings_["indentation"] = "";` — `src\test_lib_json\main.cpp:2878`
-- `b.settings_["indentation"] = "\t";` — `src\test_lib_json\main.cpp:2881`
-- `b.settings_["emitUTF8"] = true;` — `src\test_lib_json\main.cpp:2931`
-- `b.settings_["emitUTF8"] = false;` — `src\test_lib_json\main.cpp:2939`
-- `for (bool emitUTF8 : {true, false}) {` — `src\test_lib_json\main.cpp:2981`
-- `b.settings_["emitUTF8"] = emitUTF8;` — `src\test_lib_json\main.cpp:2982`
-- `if (!emitUTF8 && i >= 0x80)` — `src\test_lib_json\main.cpp:2985`
-- `// std::cout << "emit=" << emitUTF8 << ", i=" << std::hex << i << std::dec` — `src\test_lib_json\main.cpp:2995`
-- `<< ", emit=" << emitUTF8 << ", i=" << i << ", raw=\"" << raw << "\""` — `src\test_lib_json\main.cpp:3003`
-- `b.settings_["emitUTF8"] = true;` — `src\test_lib_json\main.cpp:3023`
-- `b.settings_["emitUTF8"] = false;` — `src\test_lib_json\main.cpp:3027`
-- `b.settings_["stackLimit"] = 2;` — `src\test_lib_json\main.cpp:3614`
-- `b.settings_["stackLimit"] = 1;` — `src\test_lib_json\main.cpp:3623`
-- `b.settings_["stackLimit"] = 10;` — `src\test_lib_json\main.cpp:3640`
-- `"  Exceeded stackLimit for nested object and/or array values.\n");` — `src\test_lib_json\main.cpp:3650`
-- `"  Exceeded stackLimit for nested object and/or array values.\n");` — `src\test_lib_json\main.cpp:3661`
-- `b.settings_["failIfExtra"] = false;` — `src\test_lib_json\main.cpp:3707`
-- `b.settings_["failIfExtra"] = true;` — `src\test_lib_json\main.cpp:3716`
-- `b.settings_["failIfExtra"] = false;` — `src\test_lib_json\main.cpp:3739`
-- `b.settings_["failIfExtra"] = true;` — `src\test_lib_json\main.cpp:3757`
-- `b.settings_["failIfExtra"] = true;` — `src\test_lib_json\main.cpp:3772`
-- `b.settings_["failIfExtra"] = true;` — `src\test_lib_json\main.cpp:3785`
-- `b.settings_["failIfExtra"] = true;` — `src\test_lib_json\main.cpp:3797`
-- `b.settings_["failIfExtra"] = true;` — `src\test_lib_json\main.cpp:3808`
+- `bool allowComments_{true};` — `include/json/json_features.h:45`
+- `* \param      collectComments \c true to collect comment and allow writing` — `include/json/reader.h:70`
+- `*                             if Features::allowComments_ is \c false.` — `include/json/reader.h:73`
+- `bool collectComments = true);` — `include/json/reader.h:78`
+- `* \param      collectComments \c true to collect comment and allow writing` — `include/json/reader.h:92`
+- `*                             if Features::allowComments_ is \c false.` — `include/json/reader.h:95`
+- `bool collectComments = true);` — `include/json/reader.h:100`
+- `bool parse(IStream& is, Value& root, bool collectComments = true);` — `include/json/reader.h:104`
+- `bool collectComments_{};` — `include/json/reader.h:243`
+- `*   builder["collectComments"] = false;` — `include/json/reader.h:311`
+- `* - `"collectComments": false or true`` — `include/json/reader.h:324`
+- `*     if allowComments is false.` — `include/json/reader.h:327`
+- `* - `"allowComments": false or true`` — `include/json/reader.h:328`
+- `* - `"stackLimit": integer`` — `include/json/reader.h:341`
+- `*   - Exceeding stackLimit (recursive depth of `readValue()`) will cause an` — `include/json/reader.h:342`
+- `* - `"failIfExtra": false or true`` — `include/json/reader.h:346`
+- `/** \brief Type of precision for formatting of real values.` — `include/json/value.h:140`
+- `/// Default precision for real value for string representation.` — `include/json/value.h:260`
+- `*   builder["commentStyle"] = "None";` — `include/json/writer.h:82`
+- `*   builder["indentation"] = "   ";  // or whatever you like` — `include/json/writer.h:83`
+- `*  - "commentStyle": "None" or "All"` — `include/json/writer.h:96`
+- `*  - "indentation":  "<anything>".` — `include/json/writer.h:97`
+- `*  - "dropNullPlaceholders": false or true` — `include/json/writer.h:101`
+- `*  - "useSpecialFloats": false or true` — `include/json/writer.h:106`
+- `*  - "precision": int` — `include/json/writer.h:110`
+- `*  - Number of precision digits for formatting of real values.` — `include/json/writer.h:111`
+- `*  - "precisionType": "significant"(default) or "decimal"` — `include/json/writer.h:112`
+- `*  - Type of precision for formatting of real values.` — `include/json/writer.h:113`
+- `*  - "emitUTF8": false or true` — `include/json/writer.h:114`
+- `void dropNullPlaceholders();` — `include/json/writer.h:183`
+- `bool dropNullPlaceholders_{false};` — `include/json/writer.h:195`
+- `* \param indentation Each level will be indented by this amount extra.` — `include/json/writer.h:301`
+- `StyledStreamWriter(String indentation = "\t");` — `include/json/writer.h:303`
+- `String indentation_;` — `include/json/writer.h:335`
+- `double value, unsigned int precision = Value::defaultRealPrecision,` — `include/json/writer.h:350`
+- `PrecisionType precisionType = PrecisionType::significantDigits);` — `include/json/writer.h:351`
+- `builder.settings_["allowComments"] = features.allowComments_;` — `src/jsontestrunner/main.cpp:135`
+- `static size_t const stackLimit_g =` — `src/lib_json/json_reader.cpp:45`
+- `features.allowComments_ = false;` — `src/lib_json/json_reader.cpp:61`
+- `bool collectComments) {` — `src/lib_json/json_reader.cpp:83`
+- `return parse(begin, end, root, collectComments);` — `src/lib_json/json_reader.cpp:87`
+- `bool Reader::parse(std::istream& is, Value& root, bool collectComments) {` — `src/lib_json/json_reader.cpp:90`
+- `collectComments);` — `src/lib_json/json_reader.cpp:94`
+- `bool collectComments) {` — `src/lib_json/json_reader.cpp:98`
+- `if (!features_.allowComments_) {` — `src/lib_json/json_reader.cpp:99`
+- `collectComments = false;` — `src/lib_json/json_reader.cpp:100`
+- `collectComments_ = collectComments;` — `src/lib_json/json_reader.cpp:105`
+- `if (collectComments_ && !commentsBefore_.empty())` — `src/lib_json/json_reader.cpp:118`
+- `if (nodes_.size() > stackLimit_g)` — `src/lib_json/json_reader.cpp:141`
+- `throwRuntimeError("Exceeded stackLimit in readValue().");` — `src/lib_json/json_reader.cpp:143`
+- `if (collectComments_ && !commentsBefore_.empty()) {` — `src/lib_json/json_reader.cpp:153`
+- `if (collectComments_) {` — `src/lib_json/json_reader.cpp:210`
+- `if (features_.allowComments_) {` — `src/lib_json/json_reader.cpp:220`
+- `if (collectComments_) {` — `src/lib_json/json_reader.cpp:331`
+- `assert(collectComments_);` — `src/lib_json/json_reader.cpp:364`
+- `bool allowComments_;` — `src/lib_json/json_reader.cpp:855`
+- `bool failIfExtra_;` — `src/lib_json/json_reader.cpp:861`
+- `size_t stackLimit_;` — `src/lib_json/json_reader.cpp:865`
+- `bool collectComments = true);` — `src/lib_json/json_reader.cpp:882`
+- `bool collectComments_ = false;` — `src/lib_json/json_reader.cpp:980`
+- `bool collectComments) {` — `src/lib_json/json_reader.cpp:1006`
+- `if (!features_.allowComments_) {` — `src/lib_json/json_reader.cpp:1007`
+- `collectComments = false;` — `src/lib_json/json_reader.cpp:1008`
+- `collectComments_ = collectComments;` — `src/lib_json/json_reader.cpp:1013`
+- `if (features_.failIfExtra_ && (token.type_ != tokenEndOfStream)) {` — `src/lib_json/json_reader.cpp:1029`
+- `if (collectComments_ && !commentsBefore_.empty())` — `src/lib_json/json_reader.cpp:1033`
+- `if (nodes_.size() > features_.stackLimit_) {` — `src/lib_json/json_reader.cpp:1053`
+- `throwRuntimeError("Exceeded stackLimit in readValue().");` — `src/lib_json/json_reader.cpp:1055`
+- `"Exceeded stackLimit for nested object and/or array values.", token);` — `src/lib_json/json_reader.cpp:1062`
+- `if (collectComments_ && !commentsBefore_.empty()) {` — `src/lib_json/json_reader.cpp:1068`
+- `if (collectComments_) {` — `src/lib_json/json_reader.cpp:1143`
+- `if (features_.allowComments_) {` — `src/lib_json/json_reader.cpp:1154`
+- `if (!features_.allowComments_)` — `src/lib_json/json_reader.cpp:1290`
+- `if (collectComments_) {` — `src/lib_json/json_reader.cpp:1339`
+- `assert(collectComments_);` — `src/lib_json/json_reader.cpp:1382`
+- `OurCharReader(bool collectComments, OurFeatures const& features)` — `src/lib_json/json_reader.cpp:1904`
+- `std::unique_ptr<OurImpl>(new OurImpl(collectComments, features))) {}` — `src/lib_json/json_reader.cpp:1906`
+- `OurImpl(bool collectComments, OurFeatures const& features)` — `src/lib_json/json_reader.cpp:1911`
+- `: collectComments_(collectComments), reader_(features) {}` — `src/lib_json/json_reader.cpp:1912`
+- `bool ok = reader_.parse(beginDoc, endDoc, *root, collectComments_);` — `src/lib_json/json_reader.cpp:1916`
+- `bool const collectComments_;` — `src/lib_json/json_reader.cpp:1929`
+- `bool collectComments = settings_["collectComments"].asBool();` — `src/lib_json/json_reader.cpp:1937`
+- `features.allowComments_ = settings_["allowComments"].asBool();` — `src/lib_json/json_reader.cpp:1939`
+- `features.stackLimit_ = static_cast<size_t>(settings_["stackLimit"].asUInt());` — `src/lib_json/json_reader.cpp:1949`
+- `features.failIfExtra_ = settings_["failIfExtra"].asBool();` — `src/lib_json/json_reader.cpp:1950`
+- `return new OurCharReader(collectComments, features);` — `src/lib_json/json_reader.cpp:1954`
+- `"collectComments",` — `src/lib_json/json_reader.cpp:1959`
+- `"allowComments",` — `src/lib_json/json_reader.cpp:1960`
+- `"stackLimit",` — `src/lib_json/json_reader.cpp:1966`
+- `"failIfExtra",` — `src/lib_json/json_reader.cpp:1967`
+- `(*settings)["allowComments"] = false;` — `src/lib_json/json_reader.cpp:1990`
+- `(*settings)["stackLimit"] = 256;` — `src/lib_json/json_reader.cpp:1996`
+- `(*settings)["failIfExtra"] = true;` — `src/lib_json/json_reader.cpp:1997`
+- `(*settings)["collectComments"] = true;` — `src/lib_json/json_reader.cpp:2006`
+- `(*settings)["allowComments"] = true;` — `src/lib_json/json_reader.cpp:2007`
+- `(*settings)["stackLimit"] = 256;` — `src/lib_json/json_reader.cpp:2013`
+- `(*settings)["failIfExtra"] = false;` — `src/lib_json/json_reader.cpp:2014`
+- `(*settings)["allowComments"] = false;` — `src/lib_json/json_reader.cpp:2023`
+- `(*settings)["stackLimit"] = 256;` — `src/lib_json/json_reader.cpp:2029`
+- `(*settings)["failIfExtra"] = true;` — `src/lib_json/json_reader.cpp:2030`
+- `// The casts can lose precision, but we are looking only for` — `src/lib_json/json_value.cpp:88`
+- `// Always discard trailing newline, to aid indentation.` — `src/lib_json/json_value.cpp:1541`
+- `String valueToString(double value, bool useSpecialFloats,` — `src/lib_json/json_writer.cpp:64`
+- `unsigned int precision, PrecisionType precisionType) {` — `src/lib_json/json_writer.cpp:65`
+- `return useSpecialFloats ? "NaN" : "null";` — `src/lib_json/json_writer.cpp:71`
+- `return useSpecialFloats ? "-Infinity" : "-1e+9999";` — `src/lib_json/json_writer.cpp:73`
+- `return useSpecialFloats ? "Infinity" : "1e+9999";` — `src/lib_json/json_writer.cpp:74`
+- `(precisionType == PrecisionType::significantDigits) ? "%.*g" : "%.*f",` — `src/lib_json/json_writer.cpp:81`
+- `precision, value);` — `src/lib_json/json_writer.cpp:82`
+- `if (precisionType == PrecisionType::decimalPlaces) {` — `src/lib_json/json_writer.cpp:102`
+- `buffer.erase(fixZerosInTheEnd(buffer.begin(), buffer.end(), precision),` — `src/lib_json/json_writer.cpp:103`
+- `String valueToString(double value, unsigned int precision,` — `src/lib_json/json_writer.cpp:111`
+- `PrecisionType precisionType) {` — `src/lib_json/json_writer.cpp:112`
+- `return valueToString(value, false, precision, precisionType);` — `src/lib_json/json_writer.cpp:113`
+- `bool emitUTF8 = false) {` — `src/lib_json/json_writer.cpp:214`
+- `if (emitUTF8) {` — `src/lib_json/json_writer.cpp:260`
+- `void FastWriter::dropNullPlaceholders() { dropNullPlaceholders_ = true; }` — `src/lib_json/json_writer.cpp:311`
+- `if (!dropNullPlaceholders_)` — `src/lib_json/json_writer.cpp:326`
+- `StyledStreamWriter::StyledStreamWriter(String indentation)` — `src/lib_json/json_writer.cpp:591`
+- `: document_(nullptr), indentation_(std::move(indentation)),` — `src/lib_json/json_writer.cpp:592`
+- `void StyledStreamWriter::indent() { indentString_ += indentation_; }` — `src/lib_json/json_writer.cpp:765`
+- `assert(indentString_.size() >= indentation_.size());` — `src/lib_json/json_writer.cpp:768`
+- `indentString_.resize(indentString_.size() - indentation_.size());` — `src/lib_json/json_writer.cpp:769`
+- `BuiltStyledStreamWriter(String indentation, CommentStyle::Enum cs,` — `src/lib_json/json_writer.cpp:821`
+- `String endingLineFeedSymbol, bool useSpecialFloats,` — `src/lib_json/json_writer.cpp:823`
+- `bool emitUTF8, unsigned int precision,` — `src/lib_json/json_writer.cpp:824`
+- `PrecisionType precisionType);` — `src/lib_json/json_writer.cpp:825`
+- `String indentation_;` — `src/lib_json/json_writer.cpp:846`
+- `bool useSpecialFloats_ : 1;` — `src/lib_json/json_writer.cpp:853`
+- `bool emitUTF8_ : 1;` — `src/lib_json/json_writer.cpp:854`
+- `unsigned int precision_;` — `src/lib_json/json_writer.cpp:855`
+- `PrecisionType precisionType_;` — `src/lib_json/json_writer.cpp:856`
+- `String indentation, CommentStyle::Enum cs, String colonSymbol,` — `src/lib_json/json_writer.cpp:859`
+- `String nullSymbol, String endingLineFeedSymbol, bool useSpecialFloats,` — `src/lib_json/json_writer.cpp:860`
+- `bool emitUTF8, unsigned int precision, PrecisionType precisionType)` — `src/lib_json/json_writer.cpp:861`
+- `: rightMargin_(74), indentation_(std::move(indentation)), cs_(cs),` — `src/lib_json/json_writer.cpp:862`
+- `useSpecialFloats_(useSpecialFloats), emitUTF8_(emitUTF8),` — `src/lib_json/json_writer.cpp:866`
+- `precision_(precision), precisionType_(precisionType) {}` — `src/lib_json/json_writer.cpp:867`
+- `pushValue(valueToString(value.asDouble(), useSpecialFloats_, precision_,` — `src/lib_json/json_writer.cpp:895`
+- `precisionType_));` — `src/lib_json/json_writer.cpp:896`
+- `valueToQuotedStringN(str, static_cast<size_t>(end - str), emitUTF8_));` — `src/lib_json/json_writer.cpp:905`
+- `valueToQuotedStringN(name.data(), name.length(), emitUTF8_));` — `src/lib_json/json_writer.cpp:929`
+- `if (!indentation_.empty())` — `src/lib_json/json_writer.cpp:982`
+- `*sout_ << ((!indentation_.empty()) ? ", " : ",");` — `src/lib_json/json_writer.cpp:986`
+- `if (!indentation_.empty())` — `src/lib_json/json_writer.cpp:989`
+- `if (!indentation_.empty()) {` — `src/lib_json/json_writer.cpp:1036`
+- `void BuiltStyledStreamWriter::indent() { indentString_ += indentation_; }` — `src/lib_json/json_writer.cpp:1049`
+- `assert(indentString_.size() >= indentation_.size());` — `src/lib_json/json_writer.cpp:1052`
+- `indentString_.resize(indentString_.size() - indentation_.size());` — `src/lib_json/json_writer.cpp:1053`
+- `const String indentation = settings_["indentation"].asString();` — `src/lib_json/json_writer.cpp:1105`
+- `const String cs_str = settings_["commentStyle"].asString();` — `src/lib_json/json_writer.cpp:1106`
+- `const String pt_str = settings_["precisionType"].asString();` — `src/lib_json/json_writer.cpp:1107`
+- `const bool dnp = settings_["dropNullPlaceholders"].asBool();` — `src/lib_json/json_writer.cpp:1109`
+- `const bool usf = settings_["useSpecialFloats"].asBool();` — `src/lib_json/json_writer.cpp:1110`
+- `const bool emitUTF8 = settings_["emitUTF8"].asBool();` — `src/lib_json/json_writer.cpp:1111`
+- `unsigned int pre = settings_["precision"].asUInt();` — `src/lib_json/json_writer.cpp:1112`
+- `throwRuntimeError("commentStyle must be 'All' or 'None'");` — `src/lib_json/json_writer.cpp:1119`
+- `PrecisionType precisionType(significantDigits);` — `src/lib_json/json_writer.cpp:1121`
+- `precisionType = PrecisionType::significantDigits;` — `src/lib_json/json_writer.cpp:1123`
+- `precisionType = PrecisionType::decimalPlaces;` — `src/lib_json/json_writer.cpp:1125`
+- `throwRuntimeError("precisionType must be 'significant' or 'decimal'");` — `src/lib_json/json_writer.cpp:1127`
+- `} else if (indentation.empty()) {` — `src/lib_json/json_writer.cpp:1132`
+- `return new BuiltStyledStreamWriter(indentation, cs, colonSymbol, nullSymbol,` — `src/lib_json/json_writer.cpp:1142`
+- `endingLineFeedSymbol, usf, emitUTF8, pre,` — `src/lib_json/json_writer.cpp:1143`
+- `precisionType);` — `src/lib_json/json_writer.cpp:1144`
+- `"indentation",` — `src/lib_json/json_writer.cpp:1149`
+- `"commentStyle",` — `src/lib_json/json_writer.cpp:1150`
+- `"dropNullPlaceholders",` — `src/lib_json/json_writer.cpp:1152`
+- `"useSpecialFloats",` — `src/lib_json/json_writer.cpp:1153`
+- `"emitUTF8",` — `src/lib_json/json_writer.cpp:1154`
+- `"precision",` — `src/lib_json/json_writer.cpp:1155`
+- `"precisionType",` — `src/lib_json/json_writer.cpp:1156`
+- `(*settings)["commentStyle"] = "All";` — `src/lib_json/json_writer.cpp:1176`
+- `(*settings)["indentation"] = "\t";` — `src/lib_json/json_writer.cpp:1177`
+- `(*settings)["dropNullPlaceholders"] = false;` — `src/lib_json/json_writer.cpp:1179`
+- `(*settings)["useSpecialFloats"] = false;` — `src/lib_json/json_writer.cpp:1180`
+- `(*settings)["emitUTF8"] = false;` — `src/lib_json/json_writer.cpp:1181`
+- `(*settings)["precision"] = 17;` — `src/lib_json/json_writer.cpp:1182`
+- `(*settings)["precisionType"] = "significant";` — `src/lib_json/json_writer.cpp:1183`
+- `builder.settings_["failIfExtra"] = (hash_settings & (1 << 0)) != 0;` — `src/test_lib_json/fuzz.cpp:29`
+- `builder.settings_["allowComments"] = (hash_settings & (1 << 1)) != 0;` — `src/test_lib_json/fuzz.cpp:30`
+- `builder.settings_["collectComments"] = (hash_settings & (1 << 9)) != 0;` — `src/test_lib_json/fuzz.cpp:39`
+- `builder.settings_["stackLimit"] = (hash_settings >> 16) & 0x3FF;` — `src/test_lib_json/fuzz.cpp:44`
+- `b.settings_["indentation"] = "";` — `src/test_lib_json/main.cpp:565`
+- `wbuilder.settings_["commentStyle"] = "All";` — `src/test_lib_json/main.cpp:2073`
+- `b.settings_["useSpecialFloats"] = true;` — `src/test_lib_json/main.cpp:2206`
+- `JSONTEST_FIXTURE_LOCAL(ValueTest, precision) {` — `src/test_lib_json/main.cpp:2224`
+- `b.settings_["precision"] = 5;` — `src/test_lib_json/main.cpp:2226`
+- `b.settings_["precision"] = 1;` — `src/test_lib_json/main.cpp:2243`
+- `b.settings_["precision"] = 17;` — `src/test_lib_json/main.cpp:2248`
+- `b.settings_["precision"] = 24;` — `src/test_lib_json/main.cpp:2254`
+- `b.settings_["precision"] = 5;` — `src/test_lib_json/main.cpp:2260`
+- `b.settings_["precisionType"] = "decimal";` — `src/test_lib_json/main.cpp:2261`
+- `b.settings_["precision"] = 1;` — `src/test_lib_json/main.cpp:2267`
+- `b.settings_["precisionType"] = "decimal";` — `src/test_lib_json/main.cpp:2268`
+- `b.settings_["precision"] = 0;` — `src/test_lib_json/main.cpp:2274`
+- `b.settings_["precisionType"] = "decimal";` — `src/test_lib_json/main.cpp:2275`
+- `b.settings_["precision"] = 1;` — `src/test_lib_json/main.cpp:2281`
+- `b.settings_["precisionType"] = "decimal";` — `src/test_lib_json/main.cpp:2282`
+- `b.settings_["precision"] = 0;` — `src/test_lib_json/main.cpp:2288`
+- `b.settings_["precisionType"] = "decimal";` — `src/test_lib_json/main.cpp:2289`
+- `b.settings_["precision"] = 0;` — `src/test_lib_json/main.cpp:2295`
+- `b.settings_["precisionType"] = "decimal";` — `src/test_lib_json/main.cpp:2296`
+- `b.settings_["precision"] = 10;` — `src/test_lib_json/main.cpp:2302`
+- `b.settings_["precisionType"] = "decimal";` — `src/test_lib_json/main.cpp:2303`
+- `JSONTEST_FIXTURE_LOCAL(FastWriterTest, dropNullPlaceholders) {` — `src/test_lib_json/main.cpp:2394`
+- `writer.dropNullPlaceholders();` — `src/test_lib_json/main.cpp:2399`
+- `wb.settings_["commentStyle"] = "None";` — `src/test_lib_json/main.cpp:2806`
+- `// When wb.settings_["commentStyle"] = "None", the effect of` — `src/test_lib_json/main.cpp:2808`
+- `JSONTEST_FIXTURE_LOCAL(StreamWriterTest, dropNullPlaceholders) {` — `src/test_lib_json/main.cpp:2849`
+- `b.settings_["dropNullPlaceholders"] = false;` — `src/test_lib_json/main.cpp:2852`
+- `b.settings_["dropNullPlaceholders"] = true;` — `src/test_lib_json/main.cpp:2854`
+- `b.settings_["indentation"] = "";` — `src/test_lib_json/main.cpp:2863`
+- `JSONTEST_FIXTURE_LOCAL(StreamWriterTest, indentation) {` — `src/test_lib_json/main.cpp:2873`
+- `b.settings_["indentation"] = "";` — `src/test_lib_json/main.cpp:2878`
+- `b.settings_["indentation"] = "\t";` — `src/test_lib_json/main.cpp:2881`
+- `b.settings_["emitUTF8"] = true;` — `src/test_lib_json/main.cpp:2931`
+- `b.settings_["emitUTF8"] = false;` — `src/test_lib_json/main.cpp:2939`
+- `for (bool emitUTF8 : {true, false}) {` — `src/test_lib_json/main.cpp:2981`
+- `b.settings_["emitUTF8"] = emitUTF8;` — `src/test_lib_json/main.cpp:2982`
+- `if (!emitUTF8 && i >= 0x80)` — `src/test_lib_json/main.cpp:2985`
+- `// std::cout << "emit=" << emitUTF8 << ", i=" << std::hex << i << std::dec` — `src/test_lib_json/main.cpp:2995`
+- `<< ", emit=" << emitUTF8 << ", i=" << i << ", raw=\"" << raw << "\""` — `src/test_lib_json/main.cpp:3003`
+- `b.settings_["emitUTF8"] = true;` — `src/test_lib_json/main.cpp:3023`
+- `b.settings_["emitUTF8"] = false;` — `src/test_lib_json/main.cpp:3027`
+- `b.settings_["stackLimit"] = 2;` — `src/test_lib_json/main.cpp:3614`
+- `b.settings_["stackLimit"] = 1;` — `src/test_lib_json/main.cpp:3623`
+- `b.settings_["stackLimit"] = 10;` — `src/test_lib_json/main.cpp:3640`
+- `"  Exceeded stackLimit for nested object and/or array values.\n");` — `src/test_lib_json/main.cpp:3650`
+- `"  Exceeded stackLimit for nested object and/or array values.\n");` — `src/test_lib_json/main.cpp:3661`
+- `b.settings_["failIfExtra"] = false;` — `src/test_lib_json/main.cpp:3707`
+- `b.settings_["failIfExtra"] = true;` — `src/test_lib_json/main.cpp:3716`
+- `b.settings_["failIfExtra"] = false;` — `src/test_lib_json/main.cpp:3739`
+- `b.settings_["failIfExtra"] = true;` — `src/test_lib_json/main.cpp:3757`
+- `b.settings_["failIfExtra"] = true;` — `src/test_lib_json/main.cpp:3772`
+- `b.settings_["failIfExtra"] = true;` — `src/test_lib_json/main.cpp:3785`
+- `b.settings_["failIfExtra"] = true;` — `src/test_lib_json/main.cpp:3797`
+- `b.settings_["failIfExtra"] = true;` — `src/test_lib_json/main.cpp:3808`
 
 ## Test configuration
 
@@ -267,20 +263,10 @@
 - `option(JSONCPP_WITH_TESTS "Compile and (for jsoncpp_check) run JsonCpp test executables" ON)` — `CMakeLists.txt:69`
 - `if(JSONCPP_WITH_TESTS)` — `CMakeLists.txt:195`
 - `enable_testing()` — `CMakeLists.txt:196`
-- `add_executable(${example} ${example}/${example}.cpp)` — `example\CMakeLists.txt:23`
-- `if(JSONCPP_WITH_TESTS)` — `src\CMakeLists.txt:2`
-- `add_executable(jsontestrunner_exe` — `src\jsontestrunner\CMakeLists.txt:12`
-- `add_test(NAME jsoncpp_readerwriter` — `src\jsontestrunner\CMakeLists.txt:43`
-- `add_test(NAME jsoncpp_readerwriter_json_checker` — `src\jsontestrunner\CMakeLists.txt:47`
-- `add_executable(jsoncpp_test` — `src\test_lib_json\CMakeLists.txt:3`
-- `add_test(NAME jsoncpp_test` — `src\test_lib_json\CMakeLists.txt:27`
-- `add_executable(jsoncpp_patch_test json_patch_test.cpp)` — `src\test_lib_json\CMakeLists.txt:42`
-- `add_test(` — `src\test_lib_json\CMakeLists.txt:50`
-- `add_executable(jsoncpp_merge_patch_test json_merge_patch_test.cpp)` — `src\test_lib_json\CMakeLists.txt:57`
-- `add_test(` — `src\test_lib_json\CMakeLists.txt:65`
-- `add_executable(jsoncpp_lines_test json_lines_test.cpp)` — `src\test_lib_json\CMakeLists.txt:72`
-- `add_test(NAME jsoncpp_lines_test COMMAND $<TARGET_FILE:jsoncpp_lines_test>)` — `src\test_lib_json\CMakeLists.txt:78`
-- `add_executable(jsoncpp_diff_test json_diff_test.cpp)` — `src\test_lib_json\CMakeLists.txt:82`
-- `add_test(NAME jsoncpp_diff_test COMMAND $<TARGET_FILE:jsoncpp_diff_test>)` — `src\test_lib_json\CMakeLists.txt:88`
-- `add_executable(jsoncpp_projection_test json_projection_test.cpp)` — `src\test_lib_json\CMakeLists.txt:92`
-- `add_test(NAME jsoncpp_projection_test COMMAND $<TARGET_FILE:jsoncpp_projection_test>)` — `src\test_lib_json\CMakeLists.txt:98`
+- `add_executable(${example} ${example}/${example}.cpp)` — `example/CMakeLists.txt:23`
+- `if(JSONCPP_WITH_TESTS)` — `src/CMakeLists.txt:2`
+- `add_executable(jsontestrunner_exe` — `src/jsontestrunner/CMakeLists.txt:12`
+- `add_test(NAME jsoncpp_readerwriter` — `src/jsontestrunner/CMakeLists.txt:43`
+- `add_test(NAME jsoncpp_readerwriter_json_checker` — `src/jsontestrunner/CMakeLists.txt:47`
+- `add_executable(jsoncpp_test` — `src/test_lib_json/CMakeLists.txt:3`
+- `add_test(NAME jsoncpp_test` — `src/test_lib_json/CMakeLists.txt:27`

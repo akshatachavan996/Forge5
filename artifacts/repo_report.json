@@ -1,183 +1,175 @@
 {
   "project": "JsonCpp",
+  "repository": "open-source-parsers/jsoncpp",
+  "source_path": "vendor/jsoncpp",
   "base_commit": "93acc7b155048f1a66c43235cc205519f1e7a6ea",
-  "generated_at": "2026-12-06T15:43:58.420718+00:00",
-  "working_tree": "A  include/json/json_patch.h\nMM src/lib_json/CMakeLists.txt\nA  src/lib_json/json_patch.cpp\nMM src/test_lib_json/CMakeLists.txt\nA  src/test_lib_json/json_patch_test.cpp\n?? include/json/json_diff.h\n?? include/json/json_lines.h\n?? include/json/json_merge_patch.h\n?? include/json/json_projection.h\n?? src/lib_json/json_diff.cpp\n?? src/lib_json/json_lines.cpp\n?? src/lib_json/json_merge_patch.cpp\n?? src/lib_json/json_projection.cpp\n?? src/test_lib_json/json_diff_test.cpp\n?? src/test_lib_json/json_lines_test.cpp\n?? src/test_lib_json/json_merge_patch_test.cpp\n?? src/test_lib_json/json_projection_test.cpp",
+  "generated_at": "2026-12-06T17:23:35.602612+00:00",
+  "working_tree": "clean",
   "public_headers": [
-    "include\\json\\allocator.h",
-    "include\\json\\assertions.h",
-    "include\\json\\config.h",
-    "include\\json\\forwards.h",
-    "include\\json\\json.h",
-    "include\\json\\json_diff.h",
-    "include\\json\\json_features.h",
-    "include\\json\\json_lines.h",
-    "include\\json\\json_merge_patch.h",
-    "include\\json\\json_patch.h",
-    "include\\json\\json_projection.h",
-    "include\\json\\reader.h",
-    "include\\json\\value.h",
-    "include\\json\\version.h",
-    "include\\json\\writer.h"
+    "include/json/allocator.h",
+    "include/json/assertions.h",
+    "include/json/config.h",
+    "include/json/forwards.h",
+    "include/json/json.h",
+    "include/json/json_features.h",
+    "include/json/reader.h",
+    "include/json/value.h",
+    "include/json/version.h",
+    "include/json/writer.h"
   ],
   "implementation_sources": [
-    "src\\lib_json\\json_diff.cpp",
-    "src\\lib_json\\json_lines.cpp",
-    "src\\lib_json\\json_merge_patch.cpp",
-    "src\\lib_json\\json_patch.cpp",
-    "src\\lib_json\\json_projection.cpp",
-    "src\\lib_json\\json_reader.cpp",
-    "src\\lib_json\\json_value.cpp",
-    "src\\lib_json\\json_writer.cpp"
+    "src/lib_json/json_reader.cpp",
+    "src/lib_json/json_value.cpp",
+    "src/lib_json/json_writer.cpp"
   ],
   "test_code_files": [
-    "test\\cleantests.py",
-    "test\\generate_expected.py",
-    "test\\pyjsontestrunner.py",
-    "test\\runjsontests.py",
-    "test\\rununittests.py"
+    "test/cleantests.py",
+    "test/generate_expected.py",
+    "test/pyjsontestrunner.py",
+    "test/runjsontests.py",
+    "test/rununittests.py"
   ],
   "public_api_symbols": [
     {
       "name": "Features",
-      "file": "include\\json\\json_features.h"
+      "file": "include/json/json_features.h"
     },
     {
       "name": "Reader",
-      "file": "include\\json\\reader.h"
+      "file": "include/json/reader.h"
     },
     {
       "name": "CharReader",
-      "file": "include\\json\\reader.h"
+      "file": "include/json/reader.h"
     },
     {
       "name": "StructuredError",
-      "file": "include\\json\\reader.h"
+      "file": "include/json/reader.h"
     },
     {
       "name": "Factory",
-      "file": "include\\json\\reader.h"
+      "file": "include/json/reader.h"
     },
     {
       "name": "CharReaderBuilder",
-      "file": "include\\json\\reader.h"
+      "file": "include/json/reader.h"
     },
     {
       "name": "parseFromStream",
-      "file": "include\\json\\reader.h"
+      "file": "include/json/reader.h"
     },
     {
       "name": "Exception",
-      "file": "include\\json\\value.h"
+      "file": "include/json/value.h"
     },
     {
       "name": "RuntimeError",
-      "file": "include\\json\\value.h"
+      "file": "include/json/value.h"
     },
     {
       "name": "LogicError",
-      "file": "include\\json\\value.h"
+      "file": "include/json/value.h"
     },
     {
       "name": "StaticString",
-      "file": "include\\json\\value.h"
+      "file": "include/json/value.h"
     },
     {
       "name": "Value",
-      "file": "include\\json\\value.h"
+      "file": "include/json/value.h"
     },
     {
       "name": "CZString",
-      "file": "include\\json\\value.h"
+      "file": "include/json/value.h"
     },
     {
       "name": "PathArgument",
-      "file": "include\\json\\value.h"
+      "file": "include/json/value.h"
     },
     {
       "name": "Path",
-      "file": "include\\json\\value.h"
+      "file": "include/json/value.h"
     },
     {
       "name": "ValueIteratorBase",
-      "file": "include\\json\\value.h"
+      "file": "include/json/value.h"
     },
     {
       "name": "ValueConstIterator",
-      "file": "include\\json\\value.h"
+      "file": "include/json/value.h"
     },
     {
       "name": "ValueIterator",
-      "file": "include\\json\\value.h"
+      "file": "include/json/value.h"
     },
     {
       "name": "StreamWriter",
-      "file": "include\\json\\writer.h"
+      "file": "include/json/writer.h"
     },
     {
       "name": "Factory",
-      "file": "include\\json\\writer.h"
+      "file": "include/json/writer.h"
     },
     {
       "name": "writeString",
-      "file": "include\\json\\writer.h"
+      "file": "include/json/writer.h"
     },
     {
       "name": "StreamWriterBuilder",
-      "file": "include\\json\\writer.h"
+      "file": "include/json/writer.h"
     },
     {
       "name": "Writer",
-      "file": "include\\json\\writer.h"
+      "file": "include/json/writer.h"
     },
     {
       "name": "FastWriter",
-      "file": "include\\json\\writer.h"
+      "file": "include/json/writer.h"
     },
     {
       "name": "StyledWriter",
-      "file": "include\\json\\writer.h"
+      "file": "include/json/writer.h"
     },
     {
       "name": "StyledStreamWriter",
-      "file": "include\\json\\writer.h"
+      "file": "include/json/writer.h"
     },
     {
       "name": "valueToString",
-      "file": "include\\json\\writer.h"
+      "file": "include/json/writer.h"
     },
     {
       "name": "valueToString",
-      "file": "include\\json\\writer.h"
+      "file": "include/json/writer.h"
     },
     {
       "name": "valueToString",
-      "file": "include\\json\\writer.h"
+      "file": "include/json/writer.h"
     },
     {
       "name": "valueToString",
-      "file": "include\\json\\writer.h"
+      "file": "include/json/writer.h"
     },
     {
       "name": "valueToString",
-      "file": "include\\json\\writer.h"
+      "file": "include/json/writer.h"
     },
     {
       "name": "valueToString",
-      "file": "include\\json\\writer.h"
+      "file": "include/json/writer.h"
     },
     {
       "name": "valueToQuotedString",
-      "file": "include\\json\\writer.h"
+      "file": "include/json/writer.h"
     },
     {
       "name": "valueToQuotedString",
-      "file": "include\\json\\writer.h"
+      "file": "include/json/writer.h"
     }
   ],
   "counts": {
-    "headers": 15,
-    "sources": 8,
+    "headers": 10,
+    "sources": 3,
     "test_code_files": 5,
     "api_symbols": 34
   }

@@ -1,333 +1,176 @@
-﻿from pathlib import Path
-import subprocess
-import tempfile
-import os
+"""Package and independently validate the five Forge5 task bundles."""
+
+from __future__ import annotations
+
 import json
+import re
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
 
-ROOT = Path.cwd()
-REPO = ROOT / "repo"
-TASKS = ROOT / "tasks"
-ARTIFACTS = ROOT / "artifacts"
+from forge5_common import (
+    ARTIFACTS_DIR,
+    FEATURES,
+    PINNED_COMMIT,
+    REPO_NAME,
+    REQUIRED_TASK_FILES,
+    ROOT,
+    TASKS_DIR,
+    read_result_log,
+    validate_patch_isolated,
+    verify_pinned_source,
+)
 
-BASE_COMMIT = subprocess.check_output(
-    ["git", "rev-parse", "HEAD"], cwd=REPO, text=True
-).strip()
 
-FEATURES = [
-    {
-        "id": "F001", "folder": "task_01", "slug": "json_patch",
-        "title": "JSON Patch",
-        "standard": "RFC 6902",
-        "header": "include/json/json_patch.h",
-        "source": "src/lib_json/json_patch.cpp",
-        "test": "src/test_lib_json/json_patch_test.cpp",
-        "target": "jsoncpp_patch_test",
-        "description": "Apply add, remove, replace, move, copy and test operations using JSON Pointer paths.",
-        "recorded": "10 passed, 0 failed in the initial feature-test log; repeatable execution remains unresolved."
-    },
-    {
-        "id": "F002", "folder": "task_02", "slug": "json_merge_patch",
-        "title": "JSON Merge Patch",
-        "standard": "RFC 7396",
-        "header": "include/json/json_merge_patch.h",
-        "source": "src/lib_json/json_merge_patch.cpp",
-        "test": "src/test_lib_json/json_merge_patch_test.cpp",
-        "target": "jsoncpp_merge_patch_test",
-        "description": "Recursively merge JSON objects, remove members using null, and replace non-object values.",
-        "recorded": "9 passed, 0 failed; executable returned exit code 0."
-    },
-    {
-        "id": "F003", "folder": "task_03", "slug": "json_lines",
-        "title": "JSON Lines Reader and Writer",
-        "standard": "NDJSON",
-        "header": "include/json/json_lines.h",
-        "source": "src/lib_json/json_lines.cpp",
-        "test": "src/test_lib_json/json_lines_test.cpp",
-        "target": "jsoncpp_lines_test",
-        "description": "Parse and serialize multiple independent JSON values as newline-delimited records.",
-        "recorded": "Execution result not yet confirmed."
-    },
-    {
-        "id": "F004", "folder": "task_04", "slug": "json_diff",
-        "title": "JSON Value Difference Generator",
-        "standard": "Forge5 object-diff contract",
-        "header": "include/json/json_diff.h",
-        "source": "src/lib_json/json_diff.cpp",
-        "test": "src/test_lib_json/json_diff_test.cpp",
-        "target": "jsoncpp_diff_test",
-        "description": "Recursively compare JSON objects and produce add, remove and replace descriptions. Arrays are atomic values.",
-        "recorded": "Execution result not yet confirmed."
-    },
-    {
-        "id": "F005", "folder": "task_05", "slug": "json_projection",
-        "title": "Selective JSON Object Projection",
-        "standard": "Forge5 JSON Pointer projection contract",
-        "header": "include/json/json_projection.h",
-        "source": "src/lib_json/json_projection.cpp",
-        "test": "src/test_lib_json/json_projection_test.cpp",
-        "target": "jsoncpp_projection_test",
-        "description": "Select nested object fields using JSON Pointer paths. Array traversal is outside this initial scope.",
-        "recorded": "Execution result not yet confirmed."
+def _check_pinned_commit_refs(folder: Path, feature: dict[str, Any]) -> None:
+    """Verify task.toml and Dockerfile preserve the pinned base commit."""
+    task_toml = (folder / "task.toml").read_text(encoding="utf-8")
+    commit_match = re.search(r'^base_commit\s*=\s*"([^"]+)"', task_toml, re.MULTILINE)
+    if not commit_match or commit_match.group(1) != PINNED_COMMIT:
+        raise ValueError(
+            f"{feature['id']}: task.toml base_commit mismatch "
+            f"(expected {PINNED_COMMIT})"
+        )
+
+    dockerfile = (folder / "environment" / "Dockerfile").read_text(encoding="utf-8")
+    if PINNED_COMMIT not in dockerfile:
+        raise ValueError(
+            f"{feature['id']}: environment/Dockerfile missing pinned commit {PINNED_COMMIT}"
+        )
+
+
+def package_task(feature: dict[str, Any]) -> dict[str, Any]:
+    """Verify preserved task assets, validate solution.patch independently, and update status."""
+    folder = TASKS_DIR / feature["folder"]
+    missing = [name for name in REQUIRED_TASK_FILES if not (folder / name).is_file()]
+    if missing:
+        raise FileNotFoundError(f"Missing required task files: {', '.join(missing)}")
+
+    _check_pinned_commit_refs(folder, feature)
+
+    patch_path = folder / "solution" / "solution.patch"
+    patch_result = validate_patch_isolated(patch_path, verify_whitespace=True)
+    changed_files = patch_result["changed_files"]
+
+    expected_targets = {
+        feature["header"],
+        feature["source"],
+        "src/lib_json/CMakeLists.txt",
     }
-]
-
-def git(*args, env=None, input_data=None):
-    return subprocess.run(
-        ["git", *args], cwd=REPO, env=env,
-        input=input_data, capture_output=True, check=True
-    ).stdout
-
-def make_isolated_patch(feature):
-    required = [feature["header"], feature["source"]]
-    for name in required:
-        if not (REPO / name).is_file():
-            raise FileNotFoundError(f"Missing implementation file: {name}")
-
-    lib_cmake_path = "src/lib_json/CMakeLists.txt"
-    lib_cmake = git("show", f"HEAD:{lib_cmake_path}").decode("utf-8")
-
-    header_anchor = "    ${JSONCPP_INCLUDE_DIR}/json/assertions.h"
-    if feature["header"].split("/")[-1] not in lib_cmake:
-        lib_cmake = lib_cmake.replace(
-            header_anchor,
-            header_anchor + "\n    ${JSONCPP_INCLUDE_DIR}/json/"
-            + feature["header"].split("/")[-1],
-            1
+    missing_targets = sorted(expected_targets - set(changed_files))
+    if missing_targets:
+        raise ValueError(
+            f"{feature['id']}: solution.patch missing expected files: {', '.join(missing_targets)}"
         )
 
-    source_anchor = "    json_writer.cpp"
-    if feature["source"].split("/")[-1] not in lib_cmake:
-        lib_cmake = lib_cmake.replace(
-            source_anchor,
-            source_anchor + "\n    " + feature["source"].split("/")[-1],
-            1
+    log_info = read_result_log(ARTIFACTS_DIR / feature["log_name"])
+    if log_info:
+        recorded_evidence = (
+            f"{log_info['passed']} passed, {log_info['failed']} failed; "
+            f"see {log_info['log']}."
         )
+    else:
+        recorded_evidence = "No feature test result log recorded yet."
 
-    fd, index_path = tempfile.mkstemp(prefix="forge5-index-")
-    os.close(fd)
-    os.unlink(index_path)
+    rel_patch = patch_path.relative_to(ROOT).as_posix()
 
-    env = os.environ.copy()
-    env["GIT_INDEX_FILE"] = index_path
-
-    try:
-        git("read-tree", "HEAD", env=env)
-
-        contents = {
-            feature["header"]: (REPO / feature["header"]).read_bytes(),
-            feature["source"]: (REPO / feature["source"]).read_bytes(),
-            lib_cmake_path: lib_cmake.encode("utf-8")
-        }
-
-        for path, content in contents.items():
-            oid = git("hash-object", "-w", "--stdin",
-                      input_data=content).decode().strip()
-            git("update-index", "--add", "--cacheinfo",
-                f"100644,{oid},{path}", env=env)
-
-        patch = git("diff", "--cached", "--binary", "HEAD", env=env)
-        return patch
-    finally:
-        for suffix in ("", ".lock"):
-            candidate = Path(index_path + suffix)
-            if candidate.exists():
-                candidate.unlink()
-
-def write_task(feature):
-    folder = TASKS / feature["folder"]
-    solution = folder / "solution"
-    tests = folder / "tests"
-    environment = folder / "environment"
-
-    for directory in (solution, tests, environment):
-        directory.mkdir(parents=True, exist_ok=True)
-
-    patch = make_isolated_patch(feature)
-    (solution / "solution.patch").write_bytes(patch)
-
-    test_path = REPO / feature["test"]
-    test_source = test_path.read_text(encoding="utf-8")
-
-    # Make test result files portable; never rely on a Windows drive path.
-    test_source = test_source.replace(
-        f'"D:/Forge5/artifacts/{feature["id"].lower()}_results.txt"',
-        f'"{feature["id"].lower()}_results.txt"'
-    )
-    test_source = test_source.replace(
-        f'"artifacts/{feature["id"].lower()}_results.txt"',
-        f'"{feature["id"].lower()}_results.txt"'
-    )
-    test_source = test_source.replace(
-        f'"D:/Forge5/artifacts/f{feature["id"][1:]}_results.txt"',
-        f'"{feature["id"].lower()}_results.txt"'
-    )
-
-    (tests / "feature_test.cpp").write_text(
-        test_source, encoding="utf-8"
-    )
-
-    (tests / "fail_to_pass.json").write_text(
-        json.dumps([feature["target"]], indent=2) + "\n",
-        encoding="utf-8"
-    )
-    (tests / "pass_to_pass.json").write_text(
-        json.dumps([
-            "jsoncpp_readerwriter",
-            "jsoncpp_readerwriter_json_checker",
-            "jsoncpp_test"
-        ], indent=2) + "\n",
-        encoding="utf-8"
-    )
-
-    task_toml = f'''[task]
-id = "{feature["id"]}"
-name = "{feature["title"]}"
-repository = "open-source-parsers/jsoncpp"
-base_commit = "{BASE_COMMIT}"
-license = "MIT"
-language = "C++"
-feature_scope = "{feature["standard"]}"
-feature_test_target = "{feature["target"]}"
-'''
-    (folder / "task.toml").write_text(task_toml, encoding="utf-8")
-
-    instruction = f'''# {feature["id"]} — {feature["title"]}
-
-## Objective
-
-{feature["description"]}
-
-## Repository
-
-JsonCpp at the fixed base commit:
-
-`{BASE_COMMIT}`
-
-## Requirements
-
-- Implement the public API described by the feature's header and this instruction.
-- Keep the implementation compatible with the repository's C++11 requirement.
-- Preserve existing JsonCpp functionality.
-- Do not modify existing regression tests to hide failures.
-- Add appropriate error handling and boundary tests.
-- Ensure the original JsonCpp test suite continues to pass.
-
-## Validation
-
-The feature test target is `{feature["target"]}`.
-
-The original regression tests are listed in `tests/pass_to_pass.json`.
-The new feature test is listed in `tests/fail_to_pass.json`.
-
-A successful reference solution must pass both groups.
-
-## Scope note
-
-The exact feature contract and initial limitations are represented by the
-reference implementation and feature test. Review both before extending it.
-'''
-    (folder / "instruction.md").write_text(instruction, encoding="utf-8")
-
-    dockerfile = f'''FROM ubuntu:22.04
-ENV DEBIAN_FRONTEND=noninteractive
-RUN apt-get update && apt-get install -y --no-install-recommends \\
-    build-essential cmake git python3 ca-certificates \\
-    && rm -rf /var/lib/apt/lists/*
-ARG BASE_COMMIT={BASE_COMMIT}
-WORKDIR /workspace
-RUN git clone https://github.com/open-source-parsers/jsoncpp.git jsoncpp \\
-    && git -C jsoncpp checkout "$BASE_COMMIT"
-WORKDIR /workspace/jsoncpp
-'''
-    (environment / "Dockerfile").write_text(dockerfile, encoding="utf-8")
-
-    runner = f'''#!/usr/bin/env bash
-set -euo pipefail
-
-REPO_DIR="${{REPO_DIR:-/workspace/jsoncpp}}"
-TASK_DIR="$(cd "$(dirname "$0")/.." && pwd)"
-TEST_SOURCE="$TASK_DIR/tests/feature_test.cpp"
-
-cp "$TEST_SOURCE" "$REPO_DIR/src/test_lib_json/forge5_feature_test.cpp"
-
-cat >> "$REPO_DIR/src/test_lib_json/CMakeLists.txt" <<'CMAKE'
-
-# Forge5 evaluation test
-add_executable(forge5_feature_test forge5_feature_test.cpp)
-if(BUILD_SHARED_LIBS)
-  target_link_libraries(forge5_feature_test jsoncpp_lib)
-else()
-  target_link_libraries(forge5_feature_test jsoncpp_static)
-endif()
-add_test(NAME forge5_feature_test COMMAND $<TARGET_FILE:forge5_feature_test>)
-CMAKE
-
-cmake -S "$REPO_DIR" -B "$REPO_DIR/build-forge5-eval" \\
-  -DJSONCPP_WITH_TESTS=ON -DJSONCPP_WITH_POST_BUILD_UNITTEST=OFF
-
-cmake --build "$REPO_DIR/build-forge5-eval" --target forge5_feature_test jsoncpp_test -j2
-
-(cd "$REPO_DIR" && "$REPO_DIR/build-forge5-eval/bin/forge5_feature_test")
-
-ctest --test-dir "$REPO_DIR/build-forge5-eval" \\
-  -R '^(jsoncpp_readerwriter|jsoncpp_readerwriter_json_checker|jsoncpp_test)$' \\
-  --output-on-failure
-'''
-    (tests / "run_tests.sh").write_text(runner, encoding="utf-8")
-
+    status_lines = [
+        f"# {feature['id']} package status",
+        "",
+        "- Package structure complete: True",
+        f"- Reference patch bytes: {patch_result['patch_bytes']}",
+        f"- Base commit: `{PINNED_COMMIT}`",
+        f"- Independent patch check: PASS ({len(changed_files)} files changed)",
+        f"- Recorded feature tests: {log_info if log_info else 'none'}",
+        "- Harbor NOP/Oracle validation: not yet verified.",
+        "- Docker execution: not yet verified.",
+    ]
     (folder / "PACKAGE_STATUS.md").write_text(
-        f"# {feature['id']} package status\n\n"
-        f"- Reference patch bytes: {len(patch)}\n"
-        f"- Base commit: `{BASE_COMMIT}`\n"
-        f"- Previously recorded evidence: {feature['recorded']}\n"
-        "- Harbor execution: not yet verified.\n"
-        "- Docker execution: not yet verified.\n",
-        encoding="utf-8"
+        "\n".join(status_lines) + "\n", encoding="utf-8"
     )
 
     print(
-        f'{feature["id"]}: patch={len(patch)} bytes; '
-        f'test source={test_path.exists()}'
+        f"{feature['id']}: patch={patch_result['patch_bytes']} bytes; "
+        f"patch_valid=True; files={len(changed_files)}"
     )
 
-def main():
-    ARTIFACTS.mkdir(exist_ok=True)
+    return {
+        "id": feature["id"],
+        "folder": feature["folder"],
+        "title": feature["title"],
+        "standard": feature["standard"],
+        "feature_test_target": feature["target"],
+        "base_commit": PINNED_COMMIT,
+        "package_generated": True,
+        "patch": rel_patch,
+        "patch_bytes": patch_result["patch_bytes"],
+        "patch_validated": True,
+        "changed_files": changed_files,
+        "recorded_evidence": recorded_evidence,
+        "test_evidence": log_info,
+    }
 
-    print("Forge5 package generation")
-    print("Base commit:", BASE_COMMIT)
 
-    results = []
+def main() -> int:
+    try:
+        info = verify_pinned_source()
+    except Exception as exc:
+        print(f"PACKAGE ERROR: {exc}", file=sys.stderr)
+        return 1
+
+    ARTIFACTS_DIR.mkdir(exist_ok=True)
+    print("Forge5 package verification & manifest generation")
+    print("Source checkout: vendor/jsoncpp")
+    print("Base commit:", info["base_commit"])
+
+    results: list[dict[str, Any]] = []
+    failures: list[str] = []
+
     for feature in FEATURES:
         try:
-            write_task(feature)
-            results.append({
-                "id": feature["id"],
-                "package_generated": True,
-                "patch": str(
-                    TASKS / feature["folder"] / "solution" / "solution.patch"
-                ),
-                "recorded_evidence": feature["recorded"]
-            })
+            results.append(package_task(feature))
         except Exception as exc:
+            failures.append(f"{feature['id']}: {exc}")
             results.append({
                 "id": feature["id"],
+                "folder": feature["folder"],
+                "title": feature["title"],
+                "standard": feature["standard"],
+                "base_commit": PINNED_COMMIT,
                 "package_generated": False,
-                "error": str(exc)
+                "patch_validated": False,
+                "error": str(exc),
             })
-            print("PACKAGE ERROR:", feature["id"], exc)
+            print(f"PACKAGE ERROR: {feature['id']}: {exc}", file=sys.stderr)
 
-    (ARTIFACTS / "package_manifest.json").write_text(
-        json.dumps({
-            "repository": "open-source-parsers/jsoncpp",
-            "base_commit": BASE_COMMIT,
-            "tasks": results
-        }, indent=2),
-        encoding="utf-8"
+    manifest = {
+        "repository": REPO_NAME,
+        "source_path": "vendor/jsoncpp",
+        "base_commit": info["base_commit"],
+        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "tasks": results,
+    }
+    (ARTIFACTS_DIR / "package_manifest.json").write_text(
+        json.dumps(manifest, indent=2), encoding="utf-8"
     )
 
     print("\nPackage summary:")
     for result in results:
-        print(result["id"], "READY" if result["package_generated"] else "INCOMPLETE")
+        print(
+            result["id"],
+            "READY" if result.get("package_generated") else "INCOMPLETE",
+        )
+
+    if failures:
+        print("\nPackaging failed:", file=sys.stderr)
+        for msg in failures:
+            print(f"- {msg}", file=sys.stderr)
+        return 1
+
+    print("Manifest: artifacts/package_manifest.json")
+    return 0
+
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

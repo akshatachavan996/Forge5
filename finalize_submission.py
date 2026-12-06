@@ -1,95 +1,94 @@
-﻿from pathlib import Path
+"""Summarize package completeness and recorded test evidence into artifacts."""
+
+from __future__ import annotations
+
 import json
-import re
+import sys
+from pathlib import Path
+from typing import Any
 
-ROOT = Path.cwd()
-ARTIFACTS = ROOT / "artifacts"
-TASKS = ROOT / "tasks"
+from forge5_common import (
+    ARTIFACTS_DIR,
+    FEATURES,
+    REQUIRED_TASK_FILES,
+    ROOT,
+    TASKS_DIR,
+    read_result_log,
+)
 
-FEATURES = [
-    ("F001", "task_01", 10, "f001_results.txt", "initial recorded run; repeatability unresolved"),
-    ("F002", "task_02", 9, "f002_results.txt", "direct run returned exit code 0"),
-    ("F003", "task_03", 6, "f003_results.txt", "direct run returned exit code 0"),
-    ("F004", "task_04", 5, "f004_results.txt", "direct run returned exit code 0"),
-    ("F005", "task_05", 5, "f005_results.txt", "direct run returned exit code 0")
-]
 
-def read_log(name):
-    path = ARTIFACTS / name
-    if not path.exists():
-        return None
-    text = path.read_text(encoding="utf-8", errors="replace")
-    passed = re.search(r"Passed:\s*(\d+)", text)
-    failed = re.search(r"Failed:\s*(\d+)", text)
-    if not passed or not failed:
-        return None
-    return {
-        "passed": int(passed.group(1)),
-        "failed": int(failed.group(1)),
-        "log": str(path.relative_to(ROOT))
+def main() -> int:
+    statuses: list[dict[str, Any]] = []
+
+    for feature in FEATURES:
+        fid = feature["id"]
+        folder = feature["folder"]
+        package = TASKS_DIR / folder
+        log = read_result_log(ARTIFACTS_DIR / feature["log_name"])
+        missing = [
+            str((package / name).relative_to(ROOT)).replace("\\", "/")
+            for name in REQUIRED_TASK_FILES
+            if not (package / name).is_file()
+        ]
+        patch = package / "solution" / "solution.patch"
+        patch_bytes = patch.stat().st_size if patch.is_file() else 0
+
+        note = (
+            f"recorded run ({log['passed']} passed, {log['failed']} failed)"
+            if log
+            else "no recorded feature test run"
+        )
+        statuses.append({
+            "id": fid,
+            "package_structure_complete": not missing,
+            "patch_bytes": patch_bytes,
+            "missing_files": missing,
+            "test_evidence": log,
+            "expected_test_count": feature["expected_tests"],
+            "note": note,
+        })
+
+    build_val_path = ARTIFACTS_DIR / "build_validation.json"
+    build_val = (
+        json.loads(build_val_path.read_text(encoding="utf-8"))
+        if build_val_path.is_file()
+        else None
+    )
+
+    evidence = {
+        "original_jsoncpp_regression": {
+            "passed": 1 if (build_val and build_val.get("all_passed")) else 0,
+            "total": 1,
+            "status": (
+                "observed_pass_isolated_ctest"
+                if (build_val and build_val.get("all_passed"))
+                else "see_recorded_logs"
+            ),
+        },
+        "features": statuses,
+        "build_validation": build_val,
+        "harbor": "not_run",
+        "docker": "not_confirmed",
+        "mutation_testing": "not_run",
     }
 
-statuses = []
-for fid, folder, expected, log_name, note in FEATURES:
-    log = read_log(log_name)
-    package = TASKS / folder
-    required = [
-        package / "instruction.md",
-        package / "task.toml",
-        package / "solution" / "solution.patch",
-        package / "tests" / "feature_test.cpp",
-        package / "tests" / "fail_to_pass.json",
-        package / "tests" / "pass_to_pass.json",
-        package / "tests" / "run_tests.sh",
-        package / "environment" / "Dockerfile"
-    ]
-    missing = [str(p) for p in required if not p.exists()]
-    patch = package / "solution" / "solution.patch"
-
-    statuses.append({
-        "id": fid,
-        "package_structure_complete": not missing,
-        "patch_bytes": patch.stat().st_size if patch.exists() else 0,
-        "missing_files": missing,
-        "test_evidence": log,
-        "expected_test_count": expected,
-        "note": note
-    })
-
-    (package / "PACKAGE_STATUS.md").write_text(
-        f"# {fid} package status\n\n"
-        f"- Package structure complete: {not missing}\n"
-        f"- Reference patch bytes: {patch.stat().st_size if patch.exists() else 0}\n"
-        f"- Recorded feature tests: {log}\n"
-        f"- Note: {note}\n"
-        "- Harbor NOP/Oracle validation: not yet verified.\n",
-        encoding="utf-8"
+    ARTIFACTS_DIR.mkdir(exist_ok=True)
+    (ARTIFACTS_DIR / "evidence_status.json").write_text(
+        json.dumps(evidence, indent=2), encoding="utf-8"
+    )
+    (ARTIFACTS_DIR / "submission_integrity.json").write_text(
+        json.dumps({"tasks": statuses}, indent=2), encoding="utf-8"
     )
 
-evidence = {
-    "original_jsoncpp_regression": {
-        "passed": 3,
-        "total": 3,
-        "status": "observed_pass_after_F003_to_F005"
-    },
-    "features": statuses,
-    "harbor": "not_run",
-    "docker": "not_confirmed",
-    "mutation_testing": "not_run"
-}
+    for item in statuses:
+        print(
+            item["id"],
+            "PACKAGE OK" if item["package_structure_complete"] else "MISSING FILES",
+            "patch bytes:", item["patch_bytes"],
+            "test log:", item["test_evidence"],
+        )
+    return 0
 
-ARTIFACTS.mkdir(exist_ok=True)
-(ARTIFACTS / "evidence_status.json").write_text(
-    json.dumps(evidence, indent=2), encoding="utf-8"
-)
-(ARTIFACTS / "submission_integrity.json").write_text(
-    json.dumps({"tasks": statuses}, indent=2), encoding="utf-8"
-)
 
-for item in statuses:
-    print(
-        item["id"],
-        "PACKAGE OK" if item["package_structure_complete"] else "MISSING FILES",
-        "patch bytes:", item["patch_bytes"],
-        "test log:", item["test_evidence"]
-    )
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1,36 +1,133 @@
 {
   "repository": "open-source-parsers/jsoncpp",
+  "source_path": "vendor/jsoncpp",
   "base_commit": "93acc7b155048f1a66c43235cc205519f1e7a6ea",
+  "generated_at": "2026-12-06T17:23:02.117940+00:00",
   "tasks": [
     {
       "id": "F001",
+      "folder": "task_01",
+      "title": "JSON Patch",
+      "standard": "RFC 6902",
+      "feature_test_target": "jsoncpp_patch_test",
+      "base_commit": "93acc7b155048f1a66c43235cc205519f1e7a6ea",
       "package_generated": true,
       "patch": "tasks/task_01/solution/solution.patch",
-      "recorded_evidence": "10 passed, 0 failed in recorded direct execution; repeatability remains unresolved."
+      "patch_bytes": 12200,
+      "patch_validated": true,
+      "changed_files": [
+        "include/json/json_patch.h",
+        "src/lib_json/CMakeLists.txt",
+        "src/lib_json/json_patch.cpp"
+      ],
+      "recorded_evidence": "10 passed, 0 failed; see artifacts/f001_results.txt.",
+      "test_evidence": {
+        "passed": 10,
+        "failed": 0,
+        "pass_lines": 10,
+        "fail_lines": 0,
+        "log": "artifacts/f001_results.txt"
+      }
     },
     {
       "id": "F002",
+      "folder": "task_02",
+      "title": "JSON Merge Patch",
+      "standard": "RFC 7396",
+      "feature_test_target": "jsoncpp_merge_patch_test",
+      "base_commit": "93acc7b155048f1a66c43235cc205519f1e7a6ea",
       "package_generated": true,
       "patch": "tasks/task_02/solution/solution.patch",
-      "recorded_evidence": "9 passed, 0 failed; recorded direct execution returned exit code 0."
+      "patch_bytes": 2275,
+      "patch_validated": true,
+      "changed_files": [
+        "include/json/json_merge_patch.h",
+        "src/lib_json/CMakeLists.txt",
+        "src/lib_json/json_merge_patch.cpp"
+      ],
+      "recorded_evidence": "9 passed, 0 failed; see artifacts/f002_results.txt.",
+      "test_evidence": {
+        "passed": 9,
+        "failed": 0,
+        "pass_lines": 9,
+        "fail_lines": 0,
+        "log": "artifacts/f002_results.txt"
+      }
     },
     {
       "id": "F003",
+      "folder": "task_03",
+      "title": "JSON Lines Reader and Writer",
+      "standard": "NDJSON",
+      "feature_test_target": "jsoncpp_lines_test",
+      "base_commit": "93acc7b155048f1a66c43235cc205519f1e7a6ea",
       "package_generated": true,
       "patch": "tasks/task_03/solution/solution.patch",
-      "recorded_evidence": "6 passed, 0 failed; see artifacts/f003_results.txt."
+      "patch_bytes": 3500,
+      "patch_validated": true,
+      "changed_files": [
+        "include/json/json_lines.h",
+        "src/lib_json/CMakeLists.txt",
+        "src/lib_json/json_lines.cpp"
+      ],
+      "recorded_evidence": "6 passed, 0 failed; see artifacts/f003_results.txt.",
+      "test_evidence": {
+        "passed": 6,
+        "failed": 0,
+        "pass_lines": 6,
+        "fail_lines": 0,
+        "log": "artifacts/f003_results.txt"
+      }
     },
     {
       "id": "F004",
+      "folder": "task_04",
+      "title": "JSON Value Difference Generator",
+      "standard": "Forge5 object-diff contract",
+      "feature_test_target": "jsoncpp_diff_test",
+      "base_commit": "93acc7b155048f1a66c43235cc205519f1e7a6ea",
       "package_generated": true,
       "patch": "tasks/task_04/solution/solution.patch",
-      "recorded_evidence": "5 passed, 0 failed; see artifacts/f004_results.txt."
+      "patch_bytes": 3128,
+      "patch_validated": true,
+      "changed_files": [
+        "include/json/json_diff.h",
+        "src/lib_json/CMakeLists.txt",
+        "src/lib_json/json_diff.cpp"
+      ],
+      "recorded_evidence": "5 passed, 0 failed; see artifacts/f004_results.txt.",
+      "test_evidence": {
+        "passed": 5,
+        "failed": 0,
+        "pass_lines": 5,
+        "fail_lines": 0,
+        "log": "artifacts/f004_results.txt"
+      }
     },
     {
       "id": "F005",
+      "folder": "task_05",
+      "title": "Selective JSON Object Projection",
+      "standard": "Forge5 JSON Pointer projection contract",
+      "feature_test_target": "jsoncpp_projection_test",
+      "base_commit": "93acc7b155048f1a66c43235cc205519f1e7a6ea",
       "package_generated": true,
       "patch": "tasks/task_05/solution/solution.patch",
-      "recorded_evidence": "5 passed, 0 failed; see artifacts/f005_results.txt."
+      "patch_bytes": 4056,
+      "patch_validated": true,
+      "changed_files": [
+        "include/json/json_projection.h",
+        "src/lib_json/CMakeLists.txt",
+        "src/lib_json/json_projection.cpp"
+      ],
+      "recorded_evidence": "5 passed, 0 failed; see artifacts/f005_results.txt.",
+      "test_evidence": {
+        "passed": 5,
+        "failed": 0,
+        "pass_lines": 5,
+        "fail_lines": 0,
+        "log": "artifacts/f005_results.txt"
+      }
     }
   ]
 }

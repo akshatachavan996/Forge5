@@ -1,0 +1,94 @@
+{
+  "base_commit": "93acc7b155048f1a66c43235cc205519f1e7a6ea",
+  "source_path": "vendor/jsoncpp",
+  "validated_at": "2026-12-06T17:23:05.773193+00:00",
+  "passed": true,
+  "failures": [],
+  "tasks": [
+    {
+      "id": "F001",
+      "folder": "task_01",
+      "structure_ok": true,
+      "base_commit_ok": true,
+      "log_ok": true,
+      "manifest_ok": true,
+      "patch_ok": true,
+      "recorded_passed": 10,
+      "recorded_failed": 0,
+      "patch_bytes": 12200,
+      "changed_files": [
+        "include/json/json_patch.h",
+        "src/lib_json/CMakeLists.txt",
+        "src/lib_json/json_patch.cpp"
+      ]
+    },
+    {
+      "id": "F002",
+      "folder": "task_02",
+      "structure_ok": true,
+      "base_commit_ok": true,
+      "log_ok": true,
+      "manifest_ok": true,
+      "patch_ok": true,
+      "recorded_passed": 9,
+      "recorded_failed": 0,
+      "patch_bytes": 2275,
+      "changed_files": [
+        "include/json/json_merge_patch.h",
+        "src/lib_json/CMakeLists.txt",
+        "src/lib_json/json_merge_patch.cpp"
+      ]
+    },
+    {
+      "id": "F003",
+      "folder": "task_03",
+      "structure_ok": true,
+      "base_commit_ok": true,
+      "log_ok": true,
+      "manifest_ok": true,
+      "patch_ok": true,
+      "recorded_passed": 6,
+      "recorded_failed": 0,
+      "patch_bytes": 3500,
+      "changed_files": [
+        "include/json/json_lines.h",
+        "src/lib_json/CMakeLists.txt",
+        "src/lib_json/json_lines.cpp"
+      ]
+    },
+    {
+      "id": "F004",
+      "folder": "task_04",
+      "structure_ok": true,
+      "base_commit_ok": true,
+      "log_ok": true,
+      "manifest_ok": true,
+      "patch_ok": true,
+      "recorded_passed": 5,
+      "recorded_failed": 0,
+      "patch_bytes": 3128,
+      "changed_files": [
+        "include/json/json_diff.h",
+        "src/lib_json/CMakeLists.txt",
+        "src/lib_json/json_diff.cpp"
+      ]
+    },
+    {
+      "id": "F005",
+      "folder": "task_05",
+      "structure_ok": true,
+      "base_commit_ok": true,
+      "log_ok": true,
+      "manifest_ok": true,
+      "patch_ok": true,
+      "recorded_passed": 5,
+      "recorded_failed": 0,
+      "patch_bytes": 4056,
+      "changed_files": [
+        "include/json/json_projection.h",
+        "src/lib_json/CMakeLists.txt",
+        "src/lib_json/json_projection.cpp"
+      ]
+    }
+  ]
+}

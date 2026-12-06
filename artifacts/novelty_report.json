@@ -1,10 +1,11 @@
 {
   "project": "Forge5",
   "repository": "open-source-parsers/jsoncpp",
+  "source_path": "vendor/jsoncpp",
   "base_commit": "93acc7b155048f1a66c43235cc205519f1e7a6ea",
-  "working_tree": "modified",
-  "generated_at": "2026-12-06T15:43:59.248250+00:00",
-  "scanned_file_count": 306,
+  "working_tree": "clean",
+  "generated_at": "2026-12-06T17:23:36.436380+00:00",
+  "scanned_file_count": 168,
   "scan_scope": [
     ".cc",
     ".cmake",
@@ -36,22 +37,9 @@
         "\\bapplyPatch\\b",
         "\\bpatch operation\\b"
       ],
-      "status": "possible_overlap_review_required",
-      "match_count": 2,
-      "evidence": [
-        {
-          "pattern": "\\bJSON\\s+Patch\\b",
-          "file": "include\\json\\json_patch.h",
-          "line": 9,
-          "excerpt": "* Applies an RFC 6902 JSON Patch document."
-        },
-        {
-          "pattern": "\\bJSON\\s+Patch\\b",
-          "file": "src\\test_lib_json\\CMakeLists.txt",
-          "line": 41,
-          "excerpt": "# Forge5: JSON Patch feature tests"
-        }
-      ],
+      "status": "no_direct_match_manual_review_required",
+      "match_count": 0,
+      "evidence": [],
       "manual_review_required": true
     },
     {
@@ -65,88 +53,9 @@
         "\\bapplyMergePatch\\b",
         "\\bmerge.patch\\b"
       ],
-      "status": "possible_overlap_review_required",
-      "match_count": 13,
-      "evidence": [
-        {
-          "pattern": "\\bapplyMergePatch\\b",
-          "file": "include\\json\\json_merge_patch.h",
-          "line": 8,
-          "excerpt": "JSON_API Value applyMergePatch("
-        },
-        {
-          "pattern": "\\bapplyMergePatch\\b",
-          "file": "src\\lib_json\\json_merge_patch.cpp",
-          "line": 37,
-          "excerpt": "Value applyMergePatch(const Value& target, const Value& patch) {"
-        },
-        {
-          "pattern": "\\bJSON\\s+Merge\\s+Patch\\b",
-          "file": "src\\test_lib_json\\CMakeLists.txt",
-          "line": 56,
-          "excerpt": "# Forge5: JSON Merge Patch feature tests"
-        },
-        {
-          "pattern": "\\bmerge.patch\\b",
-          "file": "src\\test_lib_json\\CMakeLists.txt",
-          "line": 56,
-          "excerpt": "# Forge5: JSON Merge Patch feature tests"
-        },
-        {
-          "pattern": "\\bapplyMergePatch\\b",
-          "file": "src\\test_lib_json\\json_merge_patch_test.cpp",
-          "line": 35,
-          "excerpt": "Value result = Json::applyMergePatch(target, patch);"
-        },
-        {
-          "pattern": "\\bapplyMergePatch\\b",
-          "file": "src\\test_lib_json\\json_merge_patch_test.cpp",
-          "line": 53,
-          "excerpt": "Value result = Json::applyMergePatch(target, patch);"
-        },
-        {
-          "pattern": "\\bapplyMergePatch\\b",
-          "file": "src\\test_lib_json\\json_merge_patch_test.cpp",
-          "line": 72,
-          "excerpt": "Value result = Json::applyMergePatch(target, patch);"
-        },
-        {
-          "pattern": "\\bapplyMergePatch\\b",
-          "file": "src\\test_lib_json\\json_merge_patch_test.cpp",
-          "line": 92,
-          "excerpt": "Value result = Json::applyMergePatch(target, patch);"
-        },
-        {
-          "pattern": "\\bapplyMergePatch\\b",
-          "file": "src\\test_lib_json\\json_merge_patch_test.cpp",
-          "line": 106,
-          "excerpt": "Value result = Json::applyMergePatch(target, patch);"
-        },
-        {
-          "pattern": "\\bapplyMergePatch\\b",
-          "file": "src\\test_lib_json\\json_merge_patch_test.cpp",
-          "line": 118,
-          "excerpt": "Value result = Json::applyMergePatch(target, patch);"
-        },
-        {
-          "pattern": "\\bapplyMergePatch\\b",
-          "file": "src\\test_lib_json\\json_merge_patch_test.cpp",
-          "line": 133,
-          "excerpt": "Value result = Json::applyMergePatch(target, patch);"
-        },
-        {
-          "pattern": "\\bapplyMergePatch\\b",
-          "file": "src\\test_lib_json\\json_merge_patch_test.cpp",
-          "line": 150,
-          "excerpt": "Json::applyMergePatch(target, patch);"
-        },
-        {
-          "pattern": "\\bapplyMergePatch\\b",
-          "file": "src\\test_lib_json\\json_merge_patch_test.cpp",
-          "line": 164,
-          "excerpt": "Value result = Json::applyMergePatch(target, patch);"
-        }
-      ],
+      "status": "no_direct_match_manual_review_required",
+      "match_count": 0,
+      "evidence": [],
       "manual_review_required": true
     },
     {
@@ -160,16 +69,9 @@
         "\\bJSONL\\b",
         "\\bnewline.delimited\\s+JSON\\b"
       ],
-      "status": "possible_overlap_review_required",
-      "match_count": 1,
-      "evidence": [
-        {
-          "pattern": "\\bJSON\\s+Lines\\b",
-          "file": "src\\lib_json\\json_lines.cpp",
-          "line": 61,
-          "excerpt": "return failLines(error, \"JSON Lines output requires an array\");"
-        }
-      ],
+      "status": "no_direct_match_manual_review_required",
+      "match_count": 0,
+      "evidence": [],
       "manual_review_required": true
     },
     {

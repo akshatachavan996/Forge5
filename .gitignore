@@ -1,6 +1,15 @@
-﻿.venv/
+.venv/
 __pycache__/
 *.pyc
 *.log
 
 repo/
+.forge5_tmp/
+forge5-task_*/
+data/
+*.db
+*.sqlite
+*.sqlite3
+frontend/node_modules/
+frontend/dist/
+.env

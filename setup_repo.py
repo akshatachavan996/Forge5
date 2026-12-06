@@ -1,33 +1,25 @@
-﻿from pathlib import Path
-import subprocess
+"""Verify the pinned JsonCpp submodule at vendor/jsoncpp without mutating it."""
 
-ROOT = Path(__file__).resolve().parent
-REPO = ROOT / "repo"
-COMMIT = "93acc7b155048f1a66c43235cc205519f1e7a6ea"
-URL = "https://github.com/open-source-parsers/jsoncpp.git"
+from __future__ import annotations
 
-if not REPO.exists():
-    subprocess.run(["git", "clone", URL, str(REPO)], check=True)
+import json
+import sys
 
-if not (REPO / ".git").exists():
-    raise SystemExit("repo folder exists but is not a Git checkout")
+from forge5_common import PINNED_COMMIT, verify_pinned_source
 
-current = subprocess.check_output(
-    ["git", "rev-parse", "HEAD"], cwd=REPO, text=True
-).strip()
 
-if current != COMMIT:
-    status = subprocess.check_output(
-        ["git", "status", "--porcelain"], cwd=REPO, text=True
-    )
-    if status.strip():
-        raise SystemExit(
-            "Existing JsonCpp checkout has local changes. "
-            "Preserve it and create a separate clean checkout."
-        )
-    subprocess.run(
-        ["git", "checkout", "--detach", COMMIT],
-        cwd=REPO, check=True
-    )
+def main() -> int:
+    try:
+        info = verify_pinned_source()
+    except Exception as exc:
+        print(f"SETUP VERIFICATION FAILED: {exc}", file=sys.stderr)
+        return 1
 
-print("JsonCpp checkout ready:", COMMIT)
+    print("JsonCpp pinned submodule verified (read-only check; no files modified):")
+    print(json.dumps(info, indent=2))
+    print(f"Pinned commit confirmed: {PINNED_COMMIT}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

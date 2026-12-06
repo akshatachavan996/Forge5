@@ -1,7 +1,35 @@
-﻿from pathlib import Path
+from pathlib import Path
+import argparse
+import sys
 
-ROOT = Path(".")
-REPO = ROOT / "repo"
+from forge5_common import PINNED_COMMIT, copy_clean_source, verify_pinned_source
+
+ROOT = Path(__file__).resolve().parent
+
+
+def _resolve_target_dir() -> Path:
+    parser = argparse.ArgumentParser(
+        description="Materialize F003-F005 scaffolds into an isolated copy of vendor/jsoncpp."
+    )
+    parser.add_argument(
+        "--target",
+        required=True,
+        help="Destination directory for an isolated copy of vendor/jsoncpp (must not be vendor/jsoncpp or repo).",
+    )
+    args = parser.parse_args()
+    target = Path(args.target).resolve()
+    forbidden = {(ROOT / "vendor" / "jsoncpp").resolve(), (ROOT / "repo").resolve()}
+    if target in forbidden:
+        raise SystemExit(f"Refusing to mutate protected directory: {target}")
+    verify_pinned_source()
+    copy_clean_source(target)
+    return target
+
+
+if __name__ != "__main__":
+    raise RuntimeError("Run build_features_3_to_5.py as a CLI script with --target <dir>")
+
+REPO = _resolve_target_dir()
 
 FILES = {}
 
@@ -488,10 +516,8 @@ add_test(NAME {target} COMMAND $<TARGET_FILE:{target}>)
 '''
 test_cmake.write_text(s, encoding="utf-8")
 
-# Generate task instructions and metadata.
-commit = __import__("subprocess").check_output(
-    ["git", "rev-parse", "HEAD"], cwd=REPO, text=True
-).strip()
+# Use the verified pinned base commit instead of mutating vendor/jsoncpp.
+commit = PINNED_COMMIT
 
 tasks = {
     "task_03": ("F003", "JSON Lines Reader and Writer",

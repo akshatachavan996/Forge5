@@ -1,0 +1,60 @@
+{
+  "base_commit": "93acc7b155048f1a66c43235cc205519f1e7a6ea",
+  "platform": "Windows",
+  "validated_at": "2026-12-06T17:21:41.159318+00:00",
+  "passed_count": 5,
+  "total_count": 5,
+  "all_passed": true,
+  "tasks": [
+    {
+      "id": "F001",
+      "folder": "task_01",
+      "title": "JSON Patch",
+      "status": "PASS",
+      "feature_executable": "PASS",
+      "jsoncpp_regression": "PASS",
+      "tests_passed": 10,
+      "tests_failed": 0
+    },
+    {
+      "id": "F002",
+      "folder": "task_02",
+      "title": "JSON Merge Patch",
+      "status": "PASS",
+      "feature_executable": "PASS",
+      "jsoncpp_regression": "PASS",
+      "tests_passed": 9,
+      "tests_failed": 0
+    },
+    {
+      "id": "F003",
+      "folder": "task_03",
+      "title": "JSON Lines Reader and Writer",
+      "status": "PASS",
+      "feature_executable": "PASS",
+      "jsoncpp_regression": "PASS",
+      "tests_passed": 6,
+      "tests_failed": 0
+    },
+    {
+      "id": "F004",
+      "folder": "task_04",
+      "title": "JSON Value Difference Generator",
+      "status": "PASS",
+      "feature_executable": "PASS",
+      "jsoncpp_regression": "PASS",
+      "tests_passed": 5,
+      "tests_failed": 0
+    },
+    {
+      "id": "F005",
+      "folder": "task_05",
+      "title": "Selective JSON Object Projection",
+      "status": "PASS",
+      "feature_executable": "PASS",
+      "jsoncpp_regression": "PASS",
+      "tests_passed": 5,
+      "tests_failed": 0
+    }
+  ]
+}

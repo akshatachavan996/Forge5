@@ -1,76 +1,146 @@
 {
   "original_jsoncpp_regression": {
-    "passed": 3,
-    "total": 3,
-    "status": "observed_pass_after_F003_to_F005"
+    "passed": 1,
+    "total": 1,
+    "status": "observed_pass_isolated_ctest"
   },
   "features": [
     {
       "id": "F001",
       "package_structure_complete": true,
-      "patch_bytes": 12202,
+      "patch_bytes": 12200,
       "missing_files": [],
       "test_evidence": {
         "passed": 10,
         "failed": 0,
-        "log": "artifacts\\f001_results.txt"
+        "pass_lines": 10,
+        "fail_lines": 0,
+        "log": "artifacts/f001_results.txt"
       },
       "expected_test_count": 10,
-      "note": "initial recorded run; repeatability unresolved"
+      "note": "recorded run (10 passed, 0 failed)"
     },
     {
       "id": "F002",
       "package_structure_complete": true,
-      "patch_bytes": 2331,
+      "patch_bytes": 2275,
       "missing_files": [],
       "test_evidence": {
         "passed": 9,
         "failed": 0,
-        "log": "artifacts\\f002_results.txt"
+        "pass_lines": 9,
+        "fail_lines": 0,
+        "log": "artifacts/f002_results.txt"
       },
       "expected_test_count": 9,
-      "note": "direct run returned exit code 0"
+      "note": "recorded run (9 passed, 0 failed)"
     },
     {
       "id": "F003",
       "package_structure_complete": true,
-      "patch_bytes": 3590,
+      "patch_bytes": 3500,
       "missing_files": [],
       "test_evidence": {
         "passed": 6,
         "failed": 0,
-        "log": "artifacts\\f003_results.txt"
+        "pass_lines": 6,
+        "fail_lines": 0,
+        "log": "artifacts/f003_results.txt"
       },
       "expected_test_count": 6,
-      "note": "direct run returned exit code 0"
+      "note": "recorded run (6 passed, 0 failed)"
     },
     {
       "id": "F004",
       "package_structure_complete": true,
-      "patch_bytes": 3199,
+      "patch_bytes": 3128,
       "missing_files": [],
       "test_evidence": {
         "passed": 5,
         "failed": 0,
-        "log": "artifacts\\f004_results.txt"
+        "pass_lines": 5,
+        "fail_lines": 0,
+        "log": "artifacts/f004_results.txt"
       },
       "expected_test_count": 5,
-      "note": "direct run returned exit code 0"
+      "note": "recorded run (5 passed, 0 failed)"
     },
     {
       "id": "F005",
       "package_structure_complete": true,
-      "patch_bytes": 4154,
+      "patch_bytes": 4056,
       "missing_files": [],
       "test_evidence": {
         "passed": 5,
         "failed": 0,
-        "log": "artifacts\\f005_results.txt"
+        "pass_lines": 5,
+        "fail_lines": 0,
+        "log": "artifacts/f005_results.txt"
       },
       "expected_test_count": 5,
-      "note": "direct run returned exit code 0"
+      "note": "recorded run (5 passed, 0 failed)"
     }
   ],
+  "build_validation": {
+    "base_commit": "93acc7b155048f1a66c43235cc205519f1e7a6ea",
+    "platform": "Windows",
+    "validated_at": "2026-12-06T17:21:41.159318+00:00",
+    "passed_count": 5,
+    "total_count": 5,
+    "all_passed": true,
+    "tasks": [
+      {
+        "id": "F001",
+        "folder": "task_01",
+        "title": "JSON Patch",
+        "status": "PASS",
+        "feature_executable": "PASS",
+        "jsoncpp_regression": "PASS",
+        "tests_passed": 10,
+        "tests_failed": 0
+      },
+      {
+        "id": "F002",
+        "folder": "task_02",
+        "title": "JSON Merge Patch",
+        "status": "PASS",
+        "feature_executable": "PASS",
+        "jsoncpp_regression": "PASS",
+        "tests_passed": 9,
+        "tests_failed": 0
+      },
+      {
+        "id": "F003",
+        "folder": "task_03",
+        "title": "JSON Lines Reader and Writer",
+        "status": "PASS",
+        "feature_executable": "PASS",
+        "jsoncpp_regression": "PASS",
+        "tests_passed": 6,
+        "tests_failed": 0
+      },
+      {
+        "id": "F004",
+        "folder": "task_04",
+        "title": "JSON Value Difference Generator",
+        "status": "PASS",
+        "feature_executable": "PASS",
+        "jsoncpp_regression": "PASS",
+        "tests_passed": 5,
+        "tests_failed": 0
+      },
+      {
+        "id": "F005",
+        "folder": "task_05",
+        "title": "Selective JSON Object Projection",
+        "status": "PASS",
+        "feature_executable": "PASS",
+        "jsoncpp_regression": "PASS",
+        "tests_passed": 5,
+        "tests_failed": 0
+      }
+    ]
+  },
   "harbor": "not_run",
   "docker": "not_confirmed",
   "mutation_testing": "not_run"

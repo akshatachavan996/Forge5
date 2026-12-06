@@ -3,67 +3,77 @@
     {
       "id": "F001",
       "package_structure_complete": true,
-      "patch_bytes": 12202,
+      "patch_bytes": 12200,
       "missing_files": [],
       "test_evidence": {
         "passed": 10,
         "failed": 0,
-        "log": "artifacts\\f001_results.txt"
+        "pass_lines": 10,
+        "fail_lines": 0,
+        "log": "artifacts/f001_results.txt"
       },
       "expected_test_count": 10,
-      "note": "initial recorded run; repeatability unresolved"
+      "note": "recorded run (10 passed, 0 failed)"
     },
     {
       "id": "F002",
       "package_structure_complete": true,
-      "patch_bytes": 2331,
+      "patch_bytes": 2275,
       "missing_files": [],
       "test_evidence": {
         "passed": 9,
         "failed": 0,
-        "log": "artifacts\\f002_results.txt"
+        "pass_lines": 9,
+        "fail_lines": 0,
+        "log": "artifacts/f002_results.txt"
       },
       "expected_test_count": 9,
-      "note": "direct run returned exit code 0"
+      "note": "recorded run (9 passed, 0 failed)"
     },
     {
       "id": "F003",
       "package_structure_complete": true,
-      "patch_bytes": 3590,
+      "patch_bytes": 3500,
       "missing_files": [],
       "test_evidence": {
         "passed": 6,
         "failed": 0,
-        "log": "artifacts\\f003_results.txt"
+        "pass_lines": 6,
+        "fail_lines": 0,
+        "log": "artifacts/f003_results.txt"
       },
       "expected_test_count": 6,
-      "note": "direct run returned exit code 0"
+      "note": "recorded run (6 passed, 0 failed)"
     },
     {
       "id": "F004",
       "package_structure_complete": true,
-      "patch_bytes": 3199,
+      "patch_bytes": 3128,
       "missing_files": [],
       "test_evidence": {
         "passed": 5,
         "failed": 0,
-        "log": "artifacts\\f004_results.txt"
+        "pass_lines": 5,
+        "fail_lines": 0,
+        "log": "artifacts/f004_results.txt"
       },
       "expected_test_count": 5,
-      "note": "direct run returned exit code 0"
+      "note": "recorded run (5 passed, 0 failed)"
     },
     {
       "id": "F005",
       "package_structure_complete": true,
-      "patch_bytes": 4154,
+      "patch_bytes": 4056,
       "missing_files": [],
       "test_evidence": {
         "passed": 5,
         "failed": 0,
-        "log": "artifacts\\f005_results.txt"
+        "pass_lines": 5,
+        "fail_lines": 0,
+        "log": "artifacts/f005_results.txt"
       },
       "expected_test_count": 5,
-      "note": "direct run returned exit code 0"
+      "note": "recorded run (5 passed, 0 failed)"
     }
   ]
 }
