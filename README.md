@@ -1,139 +1,292 @@
-# Forge5 — Evidence-Driven Coding Task Factory
+<div align="center">
 
-Forge5 is a repository-grounded coding task factory for **JsonCpp** (`open-source-parsers/jsoncpp`), pinned to base commit `93acc7b155048f1a66c43235cc205519f1e7a6ea` under `vendor/jsoncpp`.
+# FORGE5
 
-It provides:
-- A fail-fast **Python pipeline** (`forge5.py`) for pinned submodule verification, repository analysis, feature discovery, keyword novelty screening, task packaging, and isolated patch/CMake validation.
-- A **FastAPI + SQLite (SQLAlchemy)** backend (`backend/app.py`) exposing pipeline triggers, task package inspection, artifact serving, health checks, and persistent run logs.
-- A responsive **2D animated React + TypeScript dashboard** (`frontend/`) connected live to the backend API.
-- **Containerized deployment definitions** (`Dockerfile`, `frontend/Dockerfile`, `docker-compose.yml`).
+### THE EVIDENCE-DRIVEN CODING TASK FACTORY
 
----
+**From a real codebase to five reproducible engineering challenges.**
 
-## Task Set (F001–F005)
+<br/>
 
-| ID | Folder | Feature | Standard / Contract | Feature Test Target |
-|---|---|---|---|---|
-| F001 | `tasks/task_01` | JSON Patch | RFC 6902 | `jsoncpp_patch_test` |
-| F002 | `tasks/task_02` | JSON Merge Patch | RFC 7396 | `jsoncpp_merge_patch_test` |
-| F003 | `tasks/task_03` | JSON Lines Reader & Writer | NDJSON | `jsoncpp_lines_test` |
-| F004 | `tasks/task_04` | JSON Value Difference Generator | Forge5 object-diff contract | `jsoncpp_diff_test` |
-| F005 | `tasks/task_05` | Selective JSON Object Projection | Forge5 JSON Pointer projection | `jsoncpp_projection_test` |
+[![Repository](https://img.shields.io/badge/GitHub-Forge5-181717?style=for-the-badge&logo=github)](https://github.com/akshatachavan996/Forge5)
+[![Tasks](https://img.shields.io/badge/TASKS-05-6C5CE7?style=for-the-badge)](#-the-task-portfolio)
+[![Baseline](https://img.shields.io/badge/BASELINE-PINNED-00A88F?style=for-the-badge)](#-reproducibility-by-design)
+
+<br/>
+
+**A coding task should be more than a prompt. It should be a complete, testable engineering unit.**
+
+</div>
 
 ---
 
-## Prerequisites
+## 01 — The idea
 
-- **Git** with initialized submodule (`vendor/jsoncpp`)
-- **Python 3.10+**
-- **CMake 3.20+ & C++11 compiler** (MSVC 2022 Build Tools on Windows, or `build-essential` on Linux) for isolated C++ build/CTest validation
-- **Node.js 20+ & npm** for building/running the frontend
+Open-source repositories contain real engineering opportunities—but turning those opportunities into useful coding tasks takes structure, context, implementation references, and validation.
 
----
+**Forge5** is a repository-grounded Coding Task Factory built around [JsonCpp](https://github.com/open-source-parsers/jsoncpp). It organizes a workflow for inspecting a pinned codebase and packaging five implementation-focused tasks with the materials needed to understand, implement, and verify each one.
 
-## Quick Start (Local)
+Every task package is designed to be reviewable and reproducible against the same upstream starting point.
 
-### 1. Clone and initialize submodule
+> **The principle:** make the task explicit, the patch inspectable, and the validation evidence measurable.
 
-```powershell
+## 02 — At a glance
+
+| | |
+|---|---|
+| **Project** | Forge5 — Coding Task Factory |
+| **Upstream codebase** | `open-source-parsers/jsoncpp` |
+| **Pinned baseline** | `93acc7b155048f1a66c43235cc205519f1e7a6ea` |
+| **Task portfolio** | 5 packages · F001–F005 |
+| **Backend** | Python · FastAPI · SQLAlchemy · SQLite |
+| **Dashboard** | React · TypeScript · Vite |
+| **Build & test** | C++ · CMake · CTest |
+| **Repository** | [akshatachavan996/Forge5](https://github.com/akshatachavan996/Forge5) |
+
+## 03 — The task portfolio
+
+Five distinct tasks, one pinned upstream baseline.
+
+| ID | Engineering task | Specification |
+|:--:|---|---|
+| **F001** | JSON Patch | RFC 6902 |
+| **F002** | JSON Merge Patch | RFC 7396 |
+| **F003** | JSON Lines reader & writer | NDJSON |
+| **F004** | JSON value difference generator | Forge5 object-diff contract |
+| **F005** | Selective JSON object projection | Forge5 JSON Pointer projection contract |
+
+Each package is stored under `tasks/task_01` through `tasks/task_05` and includes task instructions, metadata, a reference patch, feature tests, regression tests, a Dockerfile, and validation notes.
+
+**Standards note:** F001 and F002 target the named IETF RFCs. F003 uses the NDJSON convention. F004 and F005 are explicitly Forge5-defined contracts, not claimed as IETF standards.
+
+## 04 — How the factory works
+
+```text
+                  ┌────────────────────────────┐
+                  │       REACT DASHBOARD      │
+                  │       TypeScript / Vite    │
+                  └─────────────┬──────────────┘
+                                │  /api/*
+                  ┌─────────────▼──────────────┐
+                  │        FASTAPI API        │
+                  │      SQLAlchemy layer     │
+                  └─────────┬─────────┬───────┘
+                            │         │
+                   ┌────────▼───┐ ┌───▼──────────────┐
+                   │   SQLite   │ │  FORGE5 PIPELINE │
+                   │ Run history│ │ setup · inspect  │
+                   │            │ │ package · validate│
+                   └────────────┘ └────────┬─────────┘
+                                           │
+                                ┌──────────▼──────────┐
+                                │   PINNED JSONCPP    │
+                                │   vendor/jsoncpp    │
+                                └─────────────────────┘
+```
+
+### Pipeline stages
+
+| Stage | What happens |
+|---|---|
+| **SETUP** | Verify the JsonCpp submodule against the recorded baseline. |
+| **INSPECT** | Analyze repository headers and API symbols. |
+| **DISCOVER** | Identify candidate feature areas and apply keyword-based novelty screening. |
+| **PACKAGE** | Check and prepare the five task bundles and package manifest. |
+| **VALIDATE** | Check patch applicability and run the configured validation workflow. |
+| **REVIEW** | Inspect dashboard status, artifacts, logs, and persisted run history. |
+
+The dashboard surfaces pipeline state and recorded evidence; it is not a substitute for the underlying build and test results.
+
+## 05 — Validation evidence
+
+The project dashboard and recorded validation results report:
+
+| Recorded check | Result |
+|---|:---:|
+| Task bundles packaged | **5 / 5** |
+| Patches validated for clean application | **5 / 5** |
+| Isolated task build and feature-test checks | **5 / 5 passed** |
+| Existing JsonCpp CTest regression runs | **5 / 5 passed** |
+| Recorded assertions | **35 passed · 0 failed** |
+
+The isolated C++ validation was performed on Windows using Visual Studio 2022 / MSVC and CMake. Each task patch was checked and validated against a clean copy of the pinned JsonCpp baseline.
+
+### Validation boundaries — stated honestly
+
+- **Docker:** Dockerfiles and Docker Compose configuration are included. Live Docker image builds and container execution were not confirmed in the recorded environment.
+- **Harbor 0.25.x NOP/Oracle:** integration validation was not executed.
+- **Cloud deployment:** no live cloud deployment is claimed.
+- The results above describe the recorded project evidence. They do not imply that Docker, Harbor, or a cloud runtime was exercised.
+
+## 06 — Technology
+
+| Layer | Technologies |
+|---|---|
+| **Frontend** | React · TypeScript · Vite |
+| **Backend** | Python · FastAPI · SQLAlchemy |
+| **Persistence** | SQLite |
+| **Codebase analysis** | Python tooling · Git submodules |
+| **Native validation** | C++ · CMake · CTest · MSVC |
+| **Packaging** | Dockerfiles · Docker Compose configuration |
+
+## 07 — Run it locally
+
+### Prerequisites
+
+- Git with submodule support
+- Python 3.10+
+- CMake 3.20+
+- A C++11-capable compiler
+- Node.js 20+ and npm (for the dashboard)
+
+### 1. Clone the repository
+
+```bash
+git clone --recurse-submodules https://github.com/akshatachavan996/Forge5.git
+cd Forge5
+```
+
+If the repository was cloned without submodules:
+
+```bash
 git submodule update --init --recursive
 ```
 
-### 2. Install Python dependencies
+### 2. Install backend dependencies
 
-```powershell
+```bash
 pip install -r requirements.txt
 ```
 
-### 3. Run the entire Forge5 pipeline (single command)
+### 3. Run the pipeline
 
-```powershell
+```bash
 python forge5.py all
 ```
 
-Available pipeline commands:
-- `python forge5.py setup` — Verify `vendor/jsoncpp` matches `93acc7b155048f1a66c43235cc205519f1e7a6ea` and has a clean working tree (read-only; never clones over or mutates `vendor/jsoncpp`).
-- `python forge5.py inspect` — Run `analyzer.py`, `feature_discovery.py`, and `novelty_checker.py` against `vendor/jsoncpp`.
-- `python forge5.py package` — Verify all five preserved task bundles (`tasks/task_01`–`task_05`), validate each `solution.patch` against a clean copy of `vendor/jsoncpp`, and generate `artifacts/package_manifest.json`.
-- `python forge5.py validate` — Run `validate_backend.py` (structure, pinned base commit, recorded logs, manifest consistency, and isolated `git apply --check --whitespace=error`).
-- `python forge5.py validate-builds` — Run `validate_all_builds.py` to independently copy `vendor/jsoncpp`, apply each patch, compile with CMake, run each feature executable, and run CTest `jsoncpp_test`.
-- `python forge5.py all --builds` — Run `setup`, `inspect`, `package`, `validate`, and `validate-builds` end-to-end.
+Useful pipeline commands:
 
-### 4. Start the FastAPI Backend
+```bash
+python forge5.py setup
+python forge5.py inspect
+python forge5.py package
+python forge5.py validate
+python forge5.py validate-builds
+python forge5.py all --builds
+```
 
-Copy `.env.example` to `.env` if you wish to customize paths or origins, then run:
+- `setup` verifies the pinned submodule and working tree.
+- `inspect` runs repository analysis, feature discovery, and novelty screening.
+- `package` checks task bundles, patch applicability, and creates the package manifest.
+- `validate` checks package structure, baseline, recorded logs, manifest consistency, and patch application.
+- `validate-builds` independently applies each patch, builds with CMake, runs the feature executable, and runs the JsonCpp CTest regression test.
+- `all --builds` runs the pipeline including isolated build validation.
 
-```powershell
+### 4. Start the API
+
+From the repository root:
+
+```bash
 uvicorn backend.app:app --host 127.0.0.1 --port 8000 --reload
 ```
 
-API endpoints:
-- `GET /api/health` — API, SQLite DB, pinned submodule, and CMake status
-- `GET /api/dashboard` — Aggregated dashboard metrics, repository analysis, validation status, tasks, runs, and artifacts
-- `GET /api/tasks` — List F001–F005 packages and status
-- `GET /api/tasks/{task_id}` — Detailed task metadata, instruction, patch preview, and SQLite snapshots
-- `POST /api/pipeline/inspect` — Run `inspect` stage, capture logs, persist run in SQLite
-- `POST /api/pipeline/package` — Run `package` stage, capture logs, persist run in SQLite
-- `POST /api/pipeline/validate` — Run `validate` stage (accepts `{"include_builds": true|false}`)
-- `POST /api/pipeline/all` — Run full pipeline (accepts `{"include_builds": true|false}`)
-- `GET /api/runs` / `GET /api/runs/{run_id}` — Retrieve persisted pipeline run history and logs
-- `GET /api/artifacts/{name}` — Read generated artifact files safely
+Useful endpoints:
 
-### 5. Start the Frontend Dashboard
+| Endpoint | Purpose |
+|---|---|
+| `GET /api/health` | API, SQLite, submodule, and CMake status |
+| `GET /api/dashboard` | Aggregated dashboard metrics and task/run information |
+| `GET /api/tasks` | List F001–F005 |
+| `GET /api/tasks/{task_id}` | Task details, instructions, patch preview, and snapshots |
+| `POST /api/pipeline/inspect` | Run inspection |
+| `POST /api/pipeline/package` | Run packaging |
+| `POST /api/pipeline/validate` | Run validation (`include_builds` optional) |
+| `POST /api/pipeline/all` | Run the complete pipeline (`include_builds` optional) |
+| `GET /api/runs` | Persisted run history |
+| `GET /api/runs/{run_id}` | A run and its logs |
+| `GET /api/artifacts/{name}` | Read a generated artifact |
 
-```powershell
+### 5. Start the dashboard
+
+In a second terminal:
+
+```bash
 cd frontend
 npm install
 npm run dev
 ```
 
-Open `http://127.0.0.1:5173`. Vite proxies `/api/*` requests to `VITE_API_PROXY_TARGET` (default `http://127.0.0.1:8000`).
-For production builds:
+Open [http://127.0.0.1:5173](http://127.0.0.1:5173).
 
-```powershell
-cd frontend
+The Vite development server proxies `/api/*` to `VITE_API_PROXY_TARGET`, which defaults to `http://127.0.0.1:8000`.
+
+To build the frontend:
+
+```bash
 npm run build
 ```
 
-When `frontend/dist` is present, FastAPI also serves the built SPA directly on `http://127.0.0.1:8000/`.
+When `frontend/dist` exists, the FastAPI application can also serve the built single-page application at [http://127.0.0.1:8000/](http://127.0.0.1:8000/).
 
----
-
-## Environment Variables
+## 08 — Configuration
 
 | Variable | Default | Description |
 |---|---|---|
 | `FORGE5_DB_PATH` | `./data/forge5.db` | SQLite database file path |
-| `FORGE5_CORS_ORIGINS` | `http://localhost:5173,...` | Comma-separated allowed CORS origins |
-| `VITE_API_BASE_URL` | `""` (relative `/api`) | Optional explicit API base URL for standalone frontend builds |
-| `VITE_API_PROXY_TARGET` | `http://127.0.0.1:8000` | Vite dev server proxy target for `/api` |
+| `FORGE5_CORS_ORIGINS` | Local development origins | Comma-separated allowed CORS origins |
+| `VITE_API_BASE_URL` | Empty (relative `/api`) | Optional explicit API base URL for standalone frontend builds |
+| `VITE_API_PROXY_TARGET` | `http://127.0.0.1:8000` | Vite development proxy target |
 
----
+See `.env.example` for the configuration template.
 
-## Container Deployment (Docker Compose)
+## 09 — Container configuration
 
-`Dockerfile`, `frontend/Dockerfile`, and `docker-compose.yml` are provided for containerized local or server deployment with healthchecks and persistent SQLite volume storage:
+The repository includes a root `Dockerfile`, `frontend/Dockerfile`, and `docker-compose.yml`.
 
 ```bash
 docker compose up --build
 ```
 
-- Frontend (Nginx + built React bundle): `http://localhost:5173`
-- Backend (FastAPI + CMake + g++ + Git): `http://localhost:8000/api/health`
+The Compose configuration is intended to expose:
+
+- **Frontend:** `http://localhost:5173`
+- **Backend health:** `http://localhost:8000/api/health`
+
+These are configured local endpoints, not claims of a successful cloud deployment. See the validation boundaries above.
+
+## 10 — Repository map
+
+```text
+Forge5/
+├── backend/             # FastAPI application and API tests
+├── frontend/            # React + TypeScript dashboard
+├── tasks/
+│   ├── task_01/         # F001 — JSON Patch
+│   ├── task_02/         # F002 — JSON Merge Patch
+│   ├── task_03/         # F003 — JSON Lines
+│   ├── task_04/         # F004 — JSON Diff
+│   └── task_05/         # F005 — JSON Projection
+├── vendor/jsoncpp/      # Pinned JsonCpp submodule
+├── artifacts/           # Generated manifests and evidence
+├── forge5.py            # Pipeline entry point
+├── Dockerfile
+├── docker-compose.yml
+└── README.md
+```
+
+## Project links
+
+- **Forge5 repository:** [github.com/akshatachavan996/Forge5](https://github.com/akshatachavan996/Forge5)
+- **Upstream JsonCpp:** [github.com/open-source-parsers/jsoncpp](https://github.com/open-source-parsers/jsoncpp)
 
 ---
 
-## Verification & Truthful Status
+<div align="center">
 
-Run all verification checks locally:
+### FORGE5
 
-```powershell
-python -m py_compile forge5_common.py forge5.py setup_repo.py analyzer.py feature_discovery.py novelty_checker.py package_tasks.py validate_backend.py validate_all_builds.py finalize_submission.py backend/app.py backend/services.py backend/database.py backend/models.py backend/schemas.py backend/config.py
-python forge5.py all
-python -m unittest backend/tests/test_api.py -v
-cd frontend; npm run build
-```
+**Real code. Structured tasks. Verifiable engineering.**
 
-- **Harbor 0.25.x NOP/Oracle validation**: Not executed in this environment (`not_run`).
-- **Docker / Cloud runtime execution**: Container definitions are provided; Docker Engine is not installed on the local Windows host, so live container builds and cloud deployments are not claimed.
-- **Existing task packages & legacy directories**: `tasks/task_01`–`tasks/task_05` reference patches and tests are preserved verbatim; the legacy `repo/` directory is left untouched.
+*Built to make software task generation more reproducible, inspectable, and testable.*
+
+</div>
