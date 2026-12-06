@@ -1,0 +1,501 @@
+diff --git a/include/json/json_patch.h b/include/json/json_patch.h
+new file mode 100644
+index 0000000..857d595
+--- /dev/null
++++ b/include/json/json_patch.h
+@@ -0,0 +1,25 @@
++﻿#ifndef JSON_JSON_PATCH_H_INCLUDED
++#define JSON_JSON_PATCH_H_INCLUDED
++
++#include "value.h"
++
++namespace Json {
++
++/**
++ * Applies an RFC 6902 JSON Patch document.
++ *
++ * The target and patch are not modified.
++ * result is updated only if every operation succeeds.
++ *
++ * Returns true on success; false on failure.
++ */
++JSON_API bool applyJsonPatch(
++    const Value& target,
++    const Value& patch,
++    Value& result,
++    String* error = nullptr
++);
++
++} // namespace Json
++
++#endif // JSON_JSON_PATCH_H_INCLUDED
+diff --git a/src/lib_json/CMakeLists.txt b/src/lib_json/CMakeLists.txt
+index 7197ba7..ab9cf44 100644
+--- a/src/lib_json/CMakeLists.txt
++++ b/src/lib_json/CMakeLists.txt
+@@ -36,6 +36,7 @@ set(PUBLIC_HEADERS
+     ${JSONCPP_INCLUDE_DIR}/json/version.h
+     ${JSONCPP_INCLUDE_DIR}/json/writer.h
+     ${JSONCPP_INCLUDE_DIR}/json/assertions.h
++    ${JSONCPP_INCLUDE_DIR}/json/json_patch.h
+ )
+ 
+ source_group("Public API" FILES ${PUBLIC_HEADERS})
+@@ -46,6 +47,7 @@ set(JSONCPP_SOURCES
+     json_valueiterator.inl
+     json_value.cpp
+     json_writer.cpp
++    json_patch.cpp
+ )
+ 
+ # Install instructions for this target
+diff --git a/src/lib_json/json_patch.cpp b/src/lib_json/json_patch.cpp
+new file mode 100644
+index 0000000..4cb0b50
+--- /dev/null
++++ b/src/lib_json/json_patch.cpp
+@@ -0,0 +1,444 @@
++﻿#include "json/json_patch.h"
++
++#include <algorithm>
++#include <limits>
++#include <string>
++#include <vector>
++
++namespace Json {
++namespace {
++
++typedef std::vector<String> Tokens;
++
++bool fail(String* error, const String& message) {
++    if (error)
++        *error = message;
++    return false;
++}
++
++bool decodePointer(const String& path, Tokens& tokens, String* error) {
++    tokens.clear();
++
++    if (path.empty())
++        return true;
++
++    if (path[0] != '/')
++        return fail(error, "JSON Pointer must start with '/'");
++
++    size_t start = 1;
++
++    while (true) {
++        size_t end = path.find('/', start);
++        String token = path.substr(
++            start,
++            end == String::npos ? String::npos : end - start
++        );
++
++        String decoded;
++
++        for (size_t i = 0; i < token.size(); ++i) {
++            if (token[i] != '~') {
++                decoded += token[i];
++                continue;
++            }
++
++            if (++i >= token.size())
++                return fail(error, "Invalid JSON Pointer escape");
++
++            if (token[i] == '0')
++                decoded += '~';
++            else if (token[i] == '1')
++                decoded += '/';
++            else
++                return fail(error, "Invalid JSON Pointer escape");
++        }
++
++        tokens.push_back(decoded);
++
++        if (end == String::npos)
++            break;
++
++        start = end + 1;
++    }
++
++    return true;
++}
++
++bool parseIndex(
++    const String& token,
++    ArrayIndex size,
++    bool allowAppend,
++    ArrayIndex& index,
++    bool& append,
++    String* error
++) {
++    append = false;
++
++    if (token == "-" && allowAppend) {
++        append = true;
++        index = size;
++        return true;
++    }
++
++    if (token.empty())
++        return fail(error, "Array index cannot be empty");
++
++    if (token.size() > 1 && token[0] == '0')
++        return fail(error, "Array index has a leading zero");
++
++    unsigned long long number = 0;
++    const unsigned long long maximum =
++        std::numeric_limits<ArrayIndex>::max();
++
++    for (size_t i = 0; i < token.size(); ++i) {
++        if (token[i] < '0' || token[i] > '9')
++            return fail(error, "Invalid array index");
++
++        unsigned int digit = token[i] - '0';
++
++        if (number > (maximum - digit) / 10)
++            return fail(error, "Array index is too large");
++
++        number = number * 10 + digit;
++    }
++
++    index = static_cast<ArrayIndex>(number);
++
++    if (index > size || (!allowAppend && index == size))
++        return fail(error, "Array index out of range");
++
++    return true;
++}
++
++bool getValue(
++    const Value& root,
++    const Tokens& tokens,
++    const Value*& found,
++    String* error
++) {
++    const Value* current = &root;
++
++    for (size_t i = 0; i < tokens.size(); ++i) {
++        const String& token = tokens[i];
++
++        if (current->isObject()) {
++            if (!current->isMember(token))
++                return fail(error, "Object member does not exist");
++
++            current = &((*current)[token]);
++        }
++        else if (current->isArray()) {
++            ArrayIndex index;
++            bool append;
++
++            if (!parseIndex(
++                    token, current->size(), false,
++                    index, append, error))
++                return false;
++
++            current = &((*current)[index]);
++        }
++        else {
++            return fail(error, "Cannot traverse a scalar value");
++        }
++    }
++
++    found = current;
++    return true;
++}
++
++bool getParent(
++    Value& root,
++    const Tokens& tokens,
++    Value*& parent,
++    String& last,
++    String* error
++) {
++    if (tokens.empty())
++        return fail(error, "Root has no parent");
++
++    parent = &root;
++
++    for (size_t i = 0; i + 1 < tokens.size(); ++i) {
++        const String& token = tokens[i];
++
++        if (parent->isObject()) {
++            if (!parent->isMember(token))
++                return fail(error, "Parent member does not exist");
++
++            parent = &((*parent)[token]);
++        }
++        else if (parent->isArray()) {
++            ArrayIndex index;
++            bool append;
++
++            if (!parseIndex(
++                    token, parent->size(), false,
++                    index, append, error))
++                return false;
++
++            parent = &((*parent)[index]);
++        }
++        else {
++            return fail(error, "Parent path is not a container");
++        }
++    }
++
++    last = tokens.back();
++    return true;
++}
++
++bool addAt(
++    Value& root,
++    const Tokens& tokens,
++    const Value& value,
++    String* error
++) {
++    if (tokens.empty()) {
++        root = value;
++        return true;
++    }
++
++    Value* parent;
++    String last;
++
++    if (!getParent(root, tokens, parent, last, error))
++        return false;
++
++    if (parent->isObject()) {
++        (*parent)[last] = value;
++        return true;
++    }
++
++    if (parent->isArray()) {
++        ArrayIndex index;
++        bool append;
++
++        if (!parseIndex(
++                last, parent->size(), true,
++                index, append, error))
++            return false;
++
++        if (append || index == parent->size()) {
++            parent->append(value);
++            return true;
++        }
++
++        return parent->insert(index, value)
++            || fail(error, "Could not insert array element");
++    }
++
++    return fail(error, "Add parent must be an object or array");
++}
++
++bool replaceAt(
++    Value& root,
++    const Tokens& tokens,
++    const Value& value,
++    String* error
++) {
++    if (tokens.empty()) {
++        root = value;
++        return true;
++    }
++
++    Value* parent;
++    String last;
++
++    if (!getParent(root, tokens, parent, last, error))
++        return false;
++
++    if (parent->isObject()) {
++        if (!parent->isMember(last))
++            return fail(error, "Replace target does not exist");
++
++        (*parent)[last] = value;
++        return true;
++    }
++
++    if (parent->isArray()) {
++        ArrayIndex index;
++        bool append;
++
++        if (!parseIndex(
++                last, parent->size(), false,
++                index, append, error))
++            return false;
++
++        (*parent)[index] = value;
++        return true;
++    }
++
++    return fail(error, "Replace parent must be an object or array");
++}
++
++bool removeAt(
++    Value& root,
++    const Tokens& tokens,
++    String* error
++) {
++    if (tokens.empty()) {
++        root = Value();
++        return true;
++    }
++
++    Value* parent;
++    String last;
++
++    if (!getParent(root, tokens, parent, last, error))
++        return false;
++
++    Value removed;
++
++    if (parent->isObject()) {
++        if (!parent->removeMember(last, &removed))
++            return fail(error, "Remove target does not exist");
++        return true;
++    }
++
++    if (parent->isArray()) {
++        ArrayIndex index;
++        bool append;
++
++        if (!parseIndex(
++                last, parent->size(), false,
++                index, append, error))
++            return false;
++
++        if (!parent->removeIndex(index, &removed))
++            return fail(error, "Could not remove array element");
++
++        return true;
++    }
++
++    return fail(error, "Remove parent must be an object or array");
++}
++
++bool applyOperation(
++    Value& document,
++    const Value& operation,
++    String* error
++) {
++    if (!operation.isObject())
++        return fail(error, "Operation must be an object");
++
++    if (!operation.isMember("op") ||
++        !operation["op"].isString())
++        return fail(error, "Operation requires string 'op'");
++
++    if (!operation.isMember("path") ||
++        !operation["path"].isString())
++        return fail(error, "Operation requires string 'path'");
++
++    const String name = operation["op"].asString();
++    Tokens pathTokens;
++
++    if (!decodePointer(
++            operation["path"].asString(),
++            pathTokens, error))
++        return false;
++
++    if (name == "add") {
++        if (!operation.isMember("value"))
++            return fail(error, "Add requires 'value'");
++
++        return addAt(
++            document, pathTokens, operation["value"], error);
++    }
++
++    if (name == "remove")
++        return removeAt(document, pathTokens, error);
++
++    if (name == "replace") {
++        if (!operation.isMember("value"))
++            return fail(error, "Replace requires 'value'");
++
++        return replaceAt(
++            document, pathTokens, operation["value"], error);
++    }
++
++    if (name == "test") {
++        if (!operation.isMember("value"))
++            return fail(error, "Test requires 'value'");
++
++        const Value* actual = nullptr;
++
++        if (!getValue(document, pathTokens, actual, error))
++            return false;
++
++        if (!(*actual == operation["value"]))
++            return fail(error, "Test operation failed");
++
++        return true;
++    }
++
++    if (name == "copy" || name == "move") {
++        if (!operation.isMember("from") ||
++            !operation["from"].isString())
++            return fail(error, "Operation requires string 'from'");
++
++        Tokens fromTokens;
++
++        if (!decodePointer(
++                operation["from"].asString(),
++                fromTokens, error))
++            return false;
++
++        if (name == "move" &&
++            fromTokens.size() < pathTokens.size() &&
++            std::equal(
++                fromTokens.begin(), fromTokens.end(),
++                pathTokens.begin()))
++            return fail(error, "Cannot move a value into its descendant");
++
++        const Value* source = nullptr;
++
++        if (!getValue(document, fromTokens, source, error))
++            return false;
++
++        Value copied = *source;
++
++        if (name == "move" &&
++            !removeAt(document, fromTokens, error))
++            return false;
++
++        return addAt(document, pathTokens, copied, error);
++    }
++
++    return fail(error, "Unsupported operation");
++}
++
++} // anonymous namespace
++
++bool applyJsonPatch(
++    const Value& target,
++    const Value& patch,
++    Value& result,
++    String* error
++) {
++    if (error)
++        error->clear();
++
++    if (!patch.isArray())
++        return fail(error, "Patch document must be an array");
++
++    Value working = target;
++
++    for (ArrayIndex i = 0; i < patch.size(); ++i) {
++        String operationError;
++
++        if (!applyOperation(
++                working, patch[i], &operationError)) {
++            return fail(
++                error,
++                "Operation " + std::to_string(i) +
++                ": " + operationError
++            );
++        }
++    }
++
++    result = working;
++    return true;
++}
++
++} // namespace Json

@@ -1,0 +1,13 @@
+[PASS] Add and replace object members
+[PASS] Remove member using null
+[PASS] Recursively merge nested objects
+[PASS] Replace array as a whole
+[PASS] Replace target with scalar
+[PASS] Replace scalar target with object
+[PASS] Empty object patch
+[PASS] Do not mutate input values
+[PASS] Null patch replaces target
+
+F002 RESULTS
+Passed: 9
+Failed: 0

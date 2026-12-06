@@ -1,0 +1,9 @@
+[PASS] Detect add, remove and replace
+[PASS] Emit correct operation names
+[PASS] Report nested object path
+[PASS] Treat changed root arrays as atomic replacement
+[PASS] Identical values produce empty diff
+
+F004 RESULTS
+Passed: 5
+Failed: 0

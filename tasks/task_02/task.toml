@@ -1,0 +1,9 @@
+[task]
+id = "F002"
+name = "JSON Merge Patch"
+repository = "open-source-parsers/jsoncpp"
+base_commit = "93acc7b155048f1a66c43235cc205519f1e7a6ea"
+license = "MIT"
+language = "C++"
+feature_scope = "RFC 7396"
+feature_test_target = "jsoncpp_merge_patch_test"

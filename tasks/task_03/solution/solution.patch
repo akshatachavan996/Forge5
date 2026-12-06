@@ -1,0 +1,122 @@
+diff --git a/include/json/json_lines.h b/include/json/json_lines.h
+new file mode 100644
+index 0000000..b0cb177
+--- /dev/null
++++ b/include/json/json_lines.h
+@@ -0,0 +1,10 @@
++#ifndef JSON_JSON_LINES_H_INCLUDED
++#define JSON_JSON_LINES_H_INCLUDED
++#include "value.h"
++namespace Json {
++JSON_API bool parseJsonLines(const String& input, Value& records,
++                             String* error = nullptr);
++JSON_API bool writeJsonLines(const Value& records, String& output,
++                             String* error = nullptr);
++}
++#endif
+diff --git a/src/lib_json/CMakeLists.txt b/src/lib_json/CMakeLists.txt
+index 7197ba7..d1b34ce 100644
+--- a/src/lib_json/CMakeLists.txt
++++ b/src/lib_json/CMakeLists.txt
+@@ -36,6 +36,7 @@ set(PUBLIC_HEADERS
+     ${JSONCPP_INCLUDE_DIR}/json/version.h
+     ${JSONCPP_INCLUDE_DIR}/json/writer.h
+     ${JSONCPP_INCLUDE_DIR}/json/assertions.h
++    ${JSONCPP_INCLUDE_DIR}/json/json_lines.h
+ )
+ 
+ source_group("Public API" FILES ${PUBLIC_HEADERS})
+@@ -46,6 +47,7 @@ set(JSONCPP_SOURCES
+     json_valueiterator.inl
+     json_value.cpp
+     json_writer.cpp
++    json_lines.cpp
+ )
+ 
+ # Install instructions for this target
+diff --git a/src/lib_json/json_lines.cpp b/src/lib_json/json_lines.cpp
+new file mode 100644
+index 0000000..f3871e2
+--- /dev/null
++++ b/src/lib_json/json_lines.cpp
+@@ -0,0 +1,80 @@
++#include "json/json_lines.h"
++#include "json/reader.h"
++#include "json/writer.h"
++#include <memory>
++#include <sstream>
++#include <cctype>
++
++namespace Json {
++namespace {
++bool failLines(String* error, const String& message) {
++    if (error) *error = message;
++    return false;
++}
++}
++
++bool parseJsonLines(const String& input, Value& records, String* error) {
++    if (error) error->clear();
++
++    Value parsed(arrayValue);
++    std::istringstream stream(input);
++    String line;
++    size_t lineNumber = 0;
++
++    while (std::getline(stream, line)) {
++        ++lineNumber;
++        bool blank = true;
++        for (size_t i = 0; i < line.size(); ++i) {
++            if (!std::isspace(static_cast<unsigned char>(line[i]))) {
++                blank = false;
++                break;
++            }
++        }
++        if (blank) continue;
++
++        CharReaderBuilder builder;
++        builder["allowComments"] = false;
++        builder["collectComments"] = false;
++        builder["failIfExtra"] = true;
++
++        std::unique_ptr<CharReader> reader(builder.newCharReader());
++        Value value;
++        String errors;
++
++        if (!reader->parse(line.data(), line.data() + line.size(),
++                           &value, &errors)) {
++            return failLines(error,
++                "Invalid JSON on line " + std::to_string(lineNumber) +
++                ": " + errors);
++        }
++
++        parsed.append(value);
++    }
++
++    records = parsed;
++    return true;
++}
++
++bool writeJsonLines(const Value& records, String& output, String* error) {
++    if (error) error->clear();
++    if (!records.isArray())
++        return failLines(error, "JSON Lines output requires an array");
++
++    StreamWriterBuilder builder;
++    builder["indentation"] = "";
++    builder["commentStyle"] = "None";
++
++    String generated;
++
++    for (ArrayIndex i = 0; i < records.size(); ++i) {
++        std::ostringstream stream;
++        std::unique_ptr<StreamWriter> writer(builder.newStreamWriter());
++        writer->write(records[i], &stream);
++        generated += stream.str();
++        generated += '\n';
++    }
++
++    output = generated;
++    return true;
++}
++}

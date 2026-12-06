@@ -1,0 +1,88 @@
+diff --git a/include/json/json_merge_patch.h b/include/json/json_merge_patch.h
+new file mode 100644
+index 0000000..71414c2
+--- /dev/null
++++ b/include/json/json_merge_patch.h
+@@ -0,0 +1,15 @@
++#ifndef JSON_JSON_MERGE_PATCH_H_INCLUDED
++#define JSON_JSON_MERGE_PATCH_H_INCLUDED
++
++#include "value.h"
++
++namespace Json {
++
++JSON_API Value applyMergePatch(
++    const Value& target,
++    const Value& patch
++);
++
++}
++
++#endif
+diff --git a/src/lib_json/CMakeLists.txt b/src/lib_json/CMakeLists.txt
+index 7197ba7..2d1d42a 100644
+--- a/src/lib_json/CMakeLists.txt
++++ b/src/lib_json/CMakeLists.txt
+@@ -36,6 +36,7 @@ set(PUBLIC_HEADERS
+     ${JSONCPP_INCLUDE_DIR}/json/version.h
+     ${JSONCPP_INCLUDE_DIR}/json/writer.h
+     ${JSONCPP_INCLUDE_DIR}/json/assertions.h
++    ${JSONCPP_INCLUDE_DIR}/json/json_merge_patch.h
+ )
+ 
+ source_group("Public API" FILES ${PUBLIC_HEADERS})
+@@ -46,6 +47,7 @@ set(JSONCPP_SOURCES
+     json_valueiterator.inl
+     json_value.cpp
+     json_writer.cpp
++    json_merge_patch.cpp
+ )
+ 
+ # Install instructions for this target
+diff --git a/src/lib_json/json_merge_patch.cpp b/src/lib_json/json_merge_patch.cpp
+new file mode 100644
+index 0000000..083f1ae
+--- /dev/null
++++ b/src/lib_json/json_merge_patch.cpp
+@@ -0,0 +1,41 @@
++#include "json/json_merge_patch.h"
++
++namespace Json {
++namespace {
++
++Value mergeRecursive(const Value& target, const Value& patch) {
++    // A non-object patch replaces the entire target.
++    if (!patch.isObject())
++        return patch;
++
++    // An object patch merges into an object target.
++    // A non-object target is treated as an empty object.
++    Value result = target.isObject()
++        ? target
++        : Value(objectValue);
++
++    auto names = patch.getMemberNames();
++
++    for (auto it = names.begin();
++         it != names.end(); ++it) {
++        const String& key = *it;
++        const Value& patchValue = patch[key];
++
++        // Null removes the corresponding object member.
++        if (patchValue.isNull()) {
++            result.removeMember(key);
++        } else {
++            result[key] = mergeRecursive(result[key], patchValue);
++        }
++    }
++
++    return result;
++}
++
++}
++
++Value applyMergePatch(const Value& target, const Value& patch) {
++    return mergeRecursive(target, patch);
++}
++
++}

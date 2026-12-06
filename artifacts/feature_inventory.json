@@ -1,0 +1,1827 @@
+{
+  "project": "Forge5",
+  "repository": "open-source-parsers/jsoncpp",
+  "generated_at": "2026-12-06T15:43:58.548450+00:00",
+  "base_commit": "93acc7b155048f1a66c43235cc205519f1e7a6ea",
+  "working_tree": "modified",
+  "counts": {
+    "public_headers": 15,
+    "implementation_sources": 17,
+    "test_source_files": 10,
+    "api_declaration_matches": 86,
+    "setting_matches": 243,
+    "cmake_test_configuration_matches": 20
+  },
+  "files": {
+    "public_headers": [
+      "include\\json\\allocator.h",
+      "include\\json\\assertions.h",
+      "include\\json\\config.h",
+      "include\\json\\forwards.h",
+      "include\\json\\json.h",
+      "include\\json\\json_diff.h",
+      "include\\json\\json_features.h",
+      "include\\json\\json_lines.h",
+      "include\\json\\json_merge_patch.h",
+      "include\\json\\json_patch.h",
+      "include\\json\\json_projection.h",
+      "include\\json\\reader.h",
+      "include\\json\\value.h",
+      "include\\json\\version.h",
+      "include\\json\\writer.h"
+    ],
+    "implementation_sources": [
+      "src\\jsontestrunner\\main.cpp",
+      "src\\lib_json\\json_diff.cpp",
+      "src\\lib_json\\json_lines.cpp",
+      "src\\lib_json\\json_merge_patch.cpp",
+      "src\\lib_json\\json_patch.cpp",
+      "src\\lib_json\\json_projection.cpp",
+      "src\\lib_json\\json_reader.cpp",
+      "src\\lib_json\\json_value.cpp",
+      "src\\lib_json\\json_writer.cpp",
+      "src\\test_lib_json\\fuzz.cpp",
+      "src\\test_lib_json\\json_diff_test.cpp",
+      "src\\test_lib_json\\json_lines_test.cpp",
+      "src\\test_lib_json\\json_merge_patch_test.cpp",
+      "src\\test_lib_json\\json_patch_test.cpp",
+      "src\\test_lib_json\\json_projection_test.cpp",
+      "src\\test_lib_json\\jsontest.cpp",
+      "src\\test_lib_json\\main.cpp"
+    ],
+    "test_sources": [
+      "src\\test_lib_json\\fuzz.cpp",
+      "src\\test_lib_json\\fuzz.h",
+      "src\\test_lib_json\\json_diff_test.cpp",
+      "src\\test_lib_json\\json_lines_test.cpp",
+      "src\\test_lib_json\\json_merge_patch_test.cpp",
+      "src\\test_lib_json\\json_patch_test.cpp",
+      "src\\test_lib_json\\json_projection_test.cpp",
+      "src\\test_lib_json\\jsontest.cpp",
+      "src\\test_lib_json\\jsontest.h",
+      "src\\test_lib_json\\main.cpp"
+    ],
+    "cmake_files": [
+      "CMakeLists.txt",
+      "example\\CMakeLists.txt",
+      "include\\CMakeLists.txt",
+      "src\\CMakeLists.txt",
+      "src\\jsontestrunner\\CMakeLists.txt",
+      "src\\lib_json\\CMakeLists.txt",
+      "src\\test_lib_json\\CMakeLists.txt"
+    ]
+  },
+  "api_declarations": [
+    {
+      "file": "include\\json\\allocator.h",
+      "line": 17,
+      "text": "template <typename T> class SecureAllocator {"
+    },
+    {
+      "file": "include\\json\\config.h",
+      "line": 36,
+      "text": "#define JSON_API __declspec(dllexport)"
+    },
+    {
+      "file": "include\\json\\config.h",
+      "line": 39,
+      "text": "#define JSON_API __attribute__((visibility(\"default\")))"
+    },
+    {
+      "file": "include\\json\\config.h",
+      "line": 44,
+      "text": "#define JSON_API __declspec(dllimport)"
+    },
+    {
+      "file": "include\\json\\config.h",
+      "line": 49,
+      "text": "#if !defined(JSON_API)"
+    },
+    {
+      "file": "include\\json\\config.h",
+      "line": 50,
+      "text": "#define JSON_API"
+    },
+    {
+      "file": "include\\json\\config.h",
+      "line": 61,
+      "text": "extern JSON_API int msvc_pre1900_c99_snprintf(char* outBuf, size_t size,"
+    },
+    {
+      "file": "include\\json\\config.h",
+      "line": 108,
+      "text": "JSON_API const char* version();"
+    },
+    {
+      "file": "include\\json\\forwards.h",
+      "line": 16,
+      "text": "class StreamWriter;"
+    },
+    {
+      "file": "include\\json\\forwards.h",
+      "line": 17,
+      "text": "class StreamWriterBuilder;"
+    },
+    {
+      "file": "include\\json\\forwards.h",
+      "line": 18,
+      "text": "class Writer;"
+    },
+    {
+      "file": "include\\json\\forwards.h",
+      "line": 19,
+      "text": "class FastWriter;"
+    },
+    {
+      "file": "include\\json\\forwards.h",
+      "line": 20,
+      "text": "class StyledWriter;"
+    },
+    {
+      "file": "include\\json\\forwards.h",
+      "line": 21,
+      "text": "class StyledStreamWriter;"
+    },
+    {
+      "file": "include\\json\\forwards.h",
+      "line": 24,
+      "text": "class Reader;"
+    },
+    {
+      "file": "include\\json\\forwards.h",
+      "line": 25,
+      "text": "class CharReader;"
+    },
+    {
+      "file": "include\\json\\forwards.h",
+      "line": 26,
+      "text": "class CharReaderBuilder;"
+    },
+    {
+      "file": "include\\json\\forwards.h",
+      "line": 29,
+      "text": "class Features;"
+    },
+    {
+      "file": "include\\json\\forwards.h",
+      "line": 33,
+      "text": "class StaticString;"
+    },
+    {
+      "file": "include\\json\\forwards.h",
+      "line": 34,
+      "text": "class Path;"
+    },
+    {
+      "file": "include\\json\\forwards.h",
+      "line": 35,
+      "text": "class PathArgument;"
+    },
+    {
+      "file": "include\\json\\forwards.h",
+      "line": 36,
+      "text": "class Value;"
+    },
+    {
+      "file": "include\\json\\forwards.h",
+      "line": 37,
+      "text": "class ValueIteratorBase;"
+    },
+    {
+      "file": "include\\json\\forwards.h",
+      "line": 38,
+      "text": "class ValueIterator;"
+    },
+    {
+      "file": "include\\json\\forwards.h",
+      "line": 39,
+      "text": "class ValueConstIterator;"
+    },
+    {
+      "file": "include\\json\\forwards.h",
+      "line": 40,
+      "text": "class ValueMembersView;"
+    },
+    {
+      "file": "include\\json\\forwards.h",
+      "line": 41,
+      "text": "class ValueConstMembersView;"
+    },
+    {
+      "file": "include\\json\\json_diff.h",
+      "line": 5,
+      "text": "JSON_API bool generateJsonDiff(const Value& source, const Value& target,"
+    },
+    {
+      "file": "include\\json\\json_features.h",
+      "line": 22,
+      "text": "class JSON_API Features {"
+    },
+    {
+      "file": "include\\json\\json_lines.h",
+      "line": 5,
+      "text": "JSON_API bool parseJsonLines(const String& input, Value& records,"
+    },
+    {
+      "file": "include\\json\\json_lines.h",
+      "line": 7,
+      "text": "JSON_API bool writeJsonLines(const Value& records, String& output,"
+    },
+    {
+      "file": "include\\json\\json_merge_patch.h",
+      "line": 8,
+      "text": "JSON_API Value applyMergePatch("
+    },
+    {
+      "file": "include\\json\\json_patch.h",
+      "line": 16,
+      "text": "JSON_API bool applyJsonPatch("
+    },
+    {
+      "file": "include\\json\\json_projection.h",
+      "line": 5,
+      "text": "JSON_API bool projectJsonValue(const Value& source, const Value& paths,"
+    },
+    {
+      "file": "include\\json\\reader.h",
+      "line": 37,
+      "text": "class JSON_API Reader {"
+    },
+    {
+      "file": "include\\json\\reader.h",
+      "line": 179,
+      "text": "class Token {"
+    },
+    {
+      "file": "include\\json\\reader.h",
+      "line": 186,
+      "text": "class ErrorInfo {"
+    },
+    {
+      "file": "include\\json\\reader.h",
+      "line": 248,
+      "text": "class JSON_API CharReader {"
+    },
+    {
+      "file": "include\\json\\reader.h",
+      "line": 250,
+      "text": "struct JSON_API StructuredError {"
+    },
+    {
+      "file": "include\\json\\reader.h",
+      "line": 281,
+      "text": "class JSON_API Factory {"
+    },
+    {
+      "file": "include\\json\\reader.h",
+      "line": 291,
+      "text": "class Impl {"
+    },
+    {
+      "file": "include\\json\\reader.h",
+      "line": 317,
+      "text": "class JSON_API CharReaderBuilder : public CharReader::Factory {"
+    },
+    {
+      "file": "include\\json\\reader.h",
+      "line": 403,
+      "text": "bool JSON_API parseFromStream(CharReader::Factory const&, IStream&, Value* root,"
+    },
+    {
+      "file": "include\\json\\reader.h",
+      "line": 430,
+      "text": "JSON_API IStream& operator>>(IStream&, Value&);"
+    },
+    {
+      "file": "include\\json\\value.h",
+      "line": 77,
+      "text": "/** Base class for all exceptions we throw."
+    },
+    {
+      "file": "include\\json\\value.h",
+      "line": 81,
+      "text": "class JSON_API Exception : public std::exception {"
+    },
+    {
+      "file": "include\\json\\value.h",
+      "line": 97,
+      "text": "class JSON_API RuntimeError : public Exception {"
+    },
+    {
+      "file": "include\\json\\value.h",
+      "line": 108,
+      "text": "class JSON_API LogicError : public Exception {"
+    },
+    {
+      "file": "include\\json\\value.h",
+      "line": 161,
+      "text": "class JSON_API StaticString {"
+    },
+    {
+      "file": "include\\json\\value.h",
+      "line": 175,
+      "text": "* This class is a discriminated union wrapper that can represents a:"
+    },
+    {
+      "file": "include\\json\\value.h",
+      "line": 207,
+      "text": "class JSON_API Value {"
+    },
+    {
+      "file": "include\\json\\value.h",
+      "line": 208,
+      "text": "friend class ValueIteratorBase;"
+    },
+    {
+      "file": "include\\json\\value.h",
+      "line": 275,
+      "text": "class JSON_API CZString {"
+    },
+    {
+      "file": "include\\json\\value.h",
+      "line": 759,
+      "text": "class Comments {"
+    },
+    {
+      "file": "include\\json\\value.h",
+      "line": 815,
+      "text": "class JSON_API PathArgument {"
+    },
+    {
+      "file": "include\\json\\value.h",
+      "line": 817,
+      "text": "friend class Path;"
+    },
+    {
+      "file": "include\\json\\value.h",
+      "line": 842,
+      "text": "class JSON_API Path {"
+    },
+    {
+      "file": "include\\json\\value.h",
+      "line": 868,
+      "text": "/** \\brief base class for Value iterators."
+    },
+    {
+      "file": "include\\json\\value.h",
+      "line": 871,
+      "text": "class JSON_API ValueIteratorBase {"
+    },
+    {
+      "file": "include\\json\\value.h",
+      "line": 945,
+      "text": "class JSON_API ValueConstIterator : public ValueIteratorBase {"
+    },
+    {
+      "file": "include\\json\\value.h",
+      "line": 946,
+      "text": "friend class Value;"
+    },
+    {
+      "file": "include\\json\\value.h",
+      "line": 996,
+      "text": "class JSON_API ValueIterator : public ValueIteratorBase {"
+    },
+    {
+      "file": "include\\json\\value.h",
+      "line": 997,
+      "text": "friend class Value;"
+    },
+    {
+      "file": "include\\json\\value.h",
+      "line": 1067,
+      "text": "class ValueMembersIterator {"
+    },
+    {
+      "file": "include\\json\\value.h",
+      "line": 1101,
+      "text": "class ValueConstMembersIterator {"
+    },
+    {
+      "file": "include\\json\\value.h",
+      "line": 1138,
+      "text": "class ValueMembersView {"
+    },
+    {
+      "file": "include\\json\\value.h",
+      "line": 1152,
+      "text": "class ValueConstMembersView {"
+    },
+    {
+      "file": "include\\json\\writer.h",
+      "line": 28,
+      "text": "class Value;"
+    },
+    {
+      "file": "include\\json\\writer.h",
+      "line": 42,
+      "text": "class JSON_API StreamWriter {"
+    },
+    {
+      "file": "include\\json\\writer.h",
+      "line": 59,
+      "text": "class JSON_API Factory {"
+    },
+    {
+      "file": "include\\json\\writer.h",
+      "line": 72,
+      "text": "String JSON_API writeString(StreamWriter::Factory const& factory,"
+    },
+    {
+      "file": "include\\json\\writer.h",
+      "line": 90,
+      "text": "class JSON_API StreamWriterBuilder : public StreamWriter::Factory {"
+    },
+    {
+      "file": "include\\json\\writer.h",
+      "line": 148,
+      "text": "/** \\brief Abstract class for writers."
+    },
+    {
+      "file": "include\\json\\writer.h",
+      "line": 151,
+      "text": "class JSON_API Writer {"
+    },
+    {
+      "file": "include\\json\\writer.h",
+      "line": 171,
+      "text": "class JSON_API FastWriter : public Writer {"
+    },
+    {
+      "file": "include\\json\\writer.h",
+      "line": 230,
+      "text": "class JSON_API StyledWriter : public Writer {"
+    },
+    {
+      "file": "include\\json\\writer.h",
+      "line": 298,
+      "text": "class JSON_API StyledStreamWriter {"
+    },
+    {
+      "file": "include\\json\\writer.h",
+      "line": 344,
+      "text": "String JSON_API valueToString(Int value);"
+    },
+    {
+      "file": "include\\json\\writer.h",
+      "line": 345,
+      "text": "String JSON_API valueToString(UInt value);"
+    },
+    {
+      "file": "include\\json\\writer.h",
+      "line": 347,
+      "text": "String JSON_API valueToString(LargestInt value);"
+    },
+    {
+      "file": "include\\json\\writer.h",
+      "line": 348,
+      "text": "String JSON_API valueToString(LargestUInt value);"
+    },
+    {
+      "file": "include\\json\\writer.h",
+      "line": 349,
+      "text": "String JSON_API valueToString("
+    },
+    {
+      "file": "include\\json\\writer.h",
+      "line": 352,
+      "text": "String JSON_API valueToString(bool value);"
+    },
+    {
+      "file": "include\\json\\writer.h",
+      "line": 353,
+      "text": "String JSON_API valueToQuotedString(const char* value);"
+    },
+    {
+      "file": "include\\json\\writer.h",
+      "line": 354,
+      "text": "String JSON_API valueToQuotedString(const char* value, size_t length);"
+    },
+    {
+      "file": "include\\json\\writer.h",
+      "line": 358,
+      "text": "JSON_API OStream& operator<<(OStream&, const Value& root);"
+    }
+  ],
+  "reader_writer_settings": [
+    {
+      "file": "include\\json\\json_features.h",
+      "line": 45,
+      "text": "bool allowComments_{true};"
+    },
+    {
+      "file": "include\\json\\reader.h",
+      "line": 70,
+      "text": "* \\param      collectComments \\c true to collect comment and allow writing"
+    },
+    {
+      "file": "include\\json\\reader.h",
+      "line": 73,
+      "text": "*                             if Features::allowComments_ is \\c false."
+    },
+    {
+      "file": "include\\json\\reader.h",
+      "line": 78,
+      "text": "bool collectComments = true);"
+    },
+    {
+      "file": "include\\json\\reader.h",
+      "line": 92,
+      "text": "* \\param      collectComments \\c true to collect comment and allow writing"
+    },
+    {
+      "file": "include\\json\\reader.h",
+      "line": 95,
+      "text": "*                             if Features::allowComments_ is \\c false."
+    },
+    {
+      "file": "include\\json\\reader.h",
+      "line": 100,
+      "text": "bool collectComments = true);"
+    },
+    {
+      "file": "include\\json\\reader.h",
+      "line": 104,
+      "text": "bool parse(IStream& is, Value& root, bool collectComments = true);"
+    },
+    {
+      "file": "include\\json\\reader.h",
+      "line": 243,
+      "text": "bool collectComments_{};"
+    },
+    {
+      "file": "include\\json\\reader.h",
+      "line": 311,
+      "text": "*   builder[\"collectComments\"] = false;"
+    },
+    {
+      "file": "include\\json\\reader.h",
+      "line": 324,
+      "text": "* - `\"collectComments\": false or true`"
+    },
+    {
+      "file": "include\\json\\reader.h",
+      "line": 327,
+      "text": "*     if allowComments is false."
+    },
+    {
+      "file": "include\\json\\reader.h",
+      "line": 328,
+      "text": "* - `\"allowComments\": false or true`"
+    },
+    {
+      "file": "include\\json\\reader.h",
+      "line": 341,
+      "text": "* - `\"stackLimit\": integer`"
+    },
+    {
+      "file": "include\\json\\reader.h",
+      "line": 342,
+      "text": "*   - Exceeding stackLimit (recursive depth of `readValue()`) will cause an"
+    },
+    {
+      "file": "include\\json\\reader.h",
+      "line": 346,
+      "text": "* - `\"failIfExtra\": false or true`"
+    },
+    {
+      "file": "include\\json\\value.h",
+      "line": 140,
+      "text": "/** \\brief Type of precision for formatting of real values."
+    },
+    {
+      "file": "include\\json\\value.h",
+      "line": 260,
+      "text": "/// Default precision for real value for string representation."
+    },
+    {
+      "file": "include\\json\\writer.h",
+      "line": 82,
+      "text": "*   builder[\"commentStyle\"] = \"None\";"
+    },
+    {
+      "file": "include\\json\\writer.h",
+      "line": 83,
+      "text": "*   builder[\"indentation\"] = \"   \";  // or whatever you like"
+    },
+    {
+      "file": "include\\json\\writer.h",
+      "line": 96,
+      "text": "*  - \"commentStyle\": \"None\" or \"All\""
+    },
+    {
+      "file": "include\\json\\writer.h",
+      "line": 97,
+      "text": "*  - \"indentation\":  \"<anything>\"."
+    },
+    {
+      "file": "include\\json\\writer.h",
+      "line": 101,
+      "text": "*  - \"dropNullPlaceholders\": false or true"
+    },
+    {
+      "file": "include\\json\\writer.h",
+      "line": 106,
+      "text": "*  - \"useSpecialFloats\": false or true"
+    },
+    {
+      "file": "include\\json\\writer.h",
+      "line": 110,
+      "text": "*  - \"precision\": int"
+    },
+    {
+      "file": "include\\json\\writer.h",
+      "line": 111,
+      "text": "*  - Number of precision digits for formatting of real values."
+    },
+    {
+      "file": "include\\json\\writer.h",
+      "line": 112,
+      "text": "*  - \"precisionType\": \"significant\"(default) or \"decimal\""
+    },
+    {
+      "file": "include\\json\\writer.h",
+      "line": 113,
+      "text": "*  - Type of precision for formatting of real values."
+    },
+    {
+      "file": "include\\json\\writer.h",
+      "line": 114,
+      "text": "*  - \"emitUTF8\": false or true"
+    },
+    {
+      "file": "include\\json\\writer.h",
+      "line": 183,
+      "text": "void dropNullPlaceholders();"
+    },
+    {
+      "file": "include\\json\\writer.h",
+      "line": 195,
+      "text": "bool dropNullPlaceholders_{false};"
+    },
+    {
+      "file": "include\\json\\writer.h",
+      "line": 301,
+      "text": "* \\param indentation Each level will be indented by this amount extra."
+    },
+    {
+      "file": "include\\json\\writer.h",
+      "line": 303,
+      "text": "StyledStreamWriter(String indentation = \"\\t\");"
+    },
+    {
+      "file": "include\\json\\writer.h",
+      "line": 335,
+      "text": "String indentation_;"
+    },
+    {
+      "file": "include\\json\\writer.h",
+      "line": 350,
+      "text": "double value, unsigned int precision = Value::defaultRealPrecision,"
+    },
+    {
+      "file": "include\\json\\writer.h",
+      "line": 351,
+      "text": "PrecisionType precisionType = PrecisionType::significantDigits);"
+    },
+    {
+      "file": "src\\jsontestrunner\\main.cpp",
+      "line": 135,
+      "text": "builder.settings_[\"allowComments\"] = features.allowComments_;"
+    },
+    {
+      "file": "src\\lib_json\\json_lines.cpp",
+      "line": 36,
+      "text": "builder[\"allowComments\"] = false;"
+    },
+    {
+      "file": "src\\lib_json\\json_lines.cpp",
+      "line": 37,
+      "text": "builder[\"collectComments\"] = false;"
+    },
+    {
+      "file": "src\\lib_json\\json_lines.cpp",
+      "line": 38,
+      "text": "builder[\"failIfExtra\"] = true;"
+    },
+    {
+      "file": "src\\lib_json\\json_lines.cpp",
+      "line": 64,
+      "text": "builder[\"indentation\"] = \"\";"
+    },
+    {
+      "file": "src\\lib_json\\json_lines.cpp",
+      "line": 65,
+      "text": "builder[\"commentStyle\"] = \"None\";"
+    },
+    {
+      "file": "src\\lib_json\\json_reader.cpp",
+      "line": 45,
+      "text": "static size_t const stackLimit_g ="
+    },
+    {
+      "file": "src\\lib_json\\json_reader.cpp",
+      "line": 61,
+      "text": "features.allowComments_ = false;"
+    },
+    {
+      "file": "src\\lib_json\\json_reader.cpp",
+      "line": 83,
+      "text": "bool collectComments) {"
+    },
+    {
+      "file": "src\\lib_json\\json_reader.cpp",
+      "line": 87,
+      "text": "return parse(begin, end, root, collectComments);"
+    },
+    {
+      "file": "src\\lib_json\\json_reader.cpp",
+      "line": 90,
+      "text": "bool Reader::parse(std::istream& is, Value& root, bool collectComments) {"
+    },
+    {
+      "file": "src\\lib_json\\json_reader.cpp",
+      "line": 94,
+      "text": "collectComments);"
+    },
+    {
+      "file": "src\\lib_json\\json_reader.cpp",
+      "line": 98,
+      "text": "bool collectComments) {"
+    },
+    {
+      "file": "src\\lib_json\\json_reader.cpp",
+      "line": 99,
+      "text": "if (!features_.allowComments_) {"
+    },
+    {
+      "file": "src\\lib_json\\json_reader.cpp",
+      "line": 100,
+      "text": "collectComments = false;"
+    },
+    {
+      "file": "src\\lib_json\\json_reader.cpp",
+      "line": 105,
+      "text": "collectComments_ = collectComments;"
+    },
+    {
+      "file": "src\\lib_json\\json_reader.cpp",
+      "line": 118,
+      "text": "if (collectComments_ && !commentsBefore_.empty())"
+    },
+    {
+      "file": "src\\lib_json\\json_reader.cpp",
+      "line": 141,
+      "text": "if (nodes_.size() > stackLimit_g)"
+    },
+    {
+      "file": "src\\lib_json\\json_reader.cpp",
+      "line": 143,
+      "text": "throwRuntimeError(\"Exceeded stackLimit in readValue().\");"
+    },
+    {
+      "file": "src\\lib_json\\json_reader.cpp",
+      "line": 153,
+      "text": "if (collectComments_ && !commentsBefore_.empty()) {"
+    },
+    {
+      "file": "src\\lib_json\\json_reader.cpp",
+      "line": 210,
+      "text": "if (collectComments_) {"
+    },
+    {
+      "file": "src\\lib_json\\json_reader.cpp",
+      "line": 220,
+      "text": "if (features_.allowComments_) {"
+    },
+    {
+      "file": "src\\lib_json\\json_reader.cpp",
+      "line": 331,
+      "text": "if (collectComments_) {"
+    },
+    {
+      "file": "src\\lib_json\\json_reader.cpp",
+      "line": 364,
+      "text": "assert(collectComments_);"
+    },
+    {
+      "file": "src\\lib_json\\json_reader.cpp",
+      "line": 855,
+      "text": "bool allowComments_;"
+    },
+    {
+      "file": "src\\lib_json\\json_reader.cpp",
+      "line": 861,
+      "text": "bool failIfExtra_;"
+    },
+    {
+      "file": "src\\lib_json\\json_reader.cpp",
+      "line": 865,
+      "text": "size_t stackLimit_;"
+    },
+    {
+      "file": "src\\lib_json\\json_reader.cpp",
+      "line": 882,
+      "text": "bool collectComments = true);"
+    },
+    {
+      "file": "src\\lib_json\\json_reader.cpp",
+      "line": 980,
+      "text": "bool collectComments_ = false;"
+    },
+    {
+      "file": "src\\lib_json\\json_reader.cpp",
+      "line": 1006,
+      "text": "bool collectComments) {"
+    },
+    {
+      "file": "src\\lib_json\\json_reader.cpp",
+      "line": 1007,
+      "text": "if (!features_.allowComments_) {"
+    },
+    {
+      "file": "src\\lib_json\\json_reader.cpp",
+      "line": 1008,
+      "text": "collectComments = false;"
+    },
+    {
+      "file": "src\\lib_json\\json_reader.cpp",
+      "line": 1013,
+      "text": "collectComments_ = collectComments;"
+    },
+    {
+      "file": "src\\lib_json\\json_reader.cpp",
+      "line": 1029,
+      "text": "if (features_.failIfExtra_ && (token.type_ != tokenEndOfStream)) {"
+    },
+    {
+      "file": "src\\lib_json\\json_reader.cpp",
+      "line": 1033,
+      "text": "if (collectComments_ && !commentsBefore_.empty())"
+    },
+    {
+      "file": "src\\lib_json\\json_reader.cpp",
+      "line": 1053,
+      "text": "if (nodes_.size() > features_.stackLimit_) {"
+    },
+    {
+      "file": "src\\lib_json\\json_reader.cpp",
+      "line": 1055,
+      "text": "throwRuntimeError(\"Exceeded stackLimit in readValue().\");"
+    },
+    {
+      "file": "src\\lib_json\\json_reader.cpp",
+      "line": 1062,
+      "text": "\"Exceeded stackLimit for nested object and/or array values.\", token);"
+    },
+    {
+      "file": "src\\lib_json\\json_reader.cpp",
+      "line": 1068,
+      "text": "if (collectComments_ && !commentsBefore_.empty()) {"
+    },
+    {
+      "file": "src\\lib_json\\json_reader.cpp",
+      "line": 1143,
+      "text": "if (collectComments_) {"
+    },
+    {
+      "file": "src\\lib_json\\json_reader.cpp",
+      "line": 1154,
+      "text": "if (features_.allowComments_) {"
+    },
+    {
+      "file": "src\\lib_json\\json_reader.cpp",
+      "line": 1290,
+      "text": "if (!features_.allowComments_)"
+    },
+    {
+      "file": "src\\lib_json\\json_reader.cpp",
+      "line": 1339,
+      "text": "if (collectComments_) {"
+    },
+    {
+      "file": "src\\lib_json\\json_reader.cpp",
+      "line": 1382,
+      "text": "assert(collectComments_);"
+    },
+    {
+      "file": "src\\lib_json\\json_reader.cpp",
+      "line": 1904,
+      "text": "OurCharReader(bool collectComments, OurFeatures const& features)"
+    },
+    {
+      "file": "src\\lib_json\\json_reader.cpp",
+      "line": 1906,
+      "text": "std::unique_ptr<OurImpl>(new OurImpl(collectComments, features))) {}"
+    },
+    {
+      "file": "src\\lib_json\\json_reader.cpp",
+      "line": 1911,
+      "text": "OurImpl(bool collectComments, OurFeatures const& features)"
+    },
+    {
+      "file": "src\\lib_json\\json_reader.cpp",
+      "line": 1912,
+      "text": ": collectComments_(collectComments), reader_(features) {}"
+    },
+    {
+      "file": "src\\lib_json\\json_reader.cpp",
+      "line": 1916,
+      "text": "bool ok = reader_.parse(beginDoc, endDoc, *root, collectComments_);"
+    },
+    {
+      "file": "src\\lib_json\\json_reader.cpp",
+      "line": 1929,
+      "text": "bool const collectComments_;"
+    },
+    {
+      "file": "src\\lib_json\\json_reader.cpp",
+      "line": 1937,
+      "text": "bool collectComments = settings_[\"collectComments\"].asBool();"
+    },
+    {
+      "file": "src\\lib_json\\json_reader.cpp",
+      "line": 1939,
+      "text": "features.allowComments_ = settings_[\"allowComments\"].asBool();"
+    },
+    {
+      "file": "src\\lib_json\\json_reader.cpp",
+      "line": 1949,
+      "text": "features.stackLimit_ = static_cast<size_t>(settings_[\"stackLimit\"].asUInt());"
+    },
+    {
+      "file": "src\\lib_json\\json_reader.cpp",
+      "line": 1950,
+      "text": "features.failIfExtra_ = settings_[\"failIfExtra\"].asBool();"
+    },
+    {
+      "file": "src\\lib_json\\json_reader.cpp",
+      "line": 1954,
+      "text": "return new OurCharReader(collectComments, features);"
+    },
+    {
+      "file": "src\\lib_json\\json_reader.cpp",
+      "line": 1959,
+      "text": "\"collectComments\","
+    },
+    {
+      "file": "src\\lib_json\\json_reader.cpp",
+      "line": 1960,
+      "text": "\"allowComments\","
+    },
+    {
+      "file": "src\\lib_json\\json_reader.cpp",
+      "line": 1966,
+      "text": "\"stackLimit\","
+    },
+    {
+      "file": "src\\lib_json\\json_reader.cpp",
+      "line": 1967,
+      "text": "\"failIfExtra\","
+    },
+    {
+      "file": "src\\lib_json\\json_reader.cpp",
+      "line": 1990,
+      "text": "(*settings)[\"allowComments\"] = false;"
+    },
+    {
+      "file": "src\\lib_json\\json_reader.cpp",
+      "line": 1996,
+      "text": "(*settings)[\"stackLimit\"] = 256;"
+    },
+    {
+      "file": "src\\lib_json\\json_reader.cpp",
+      "line": 1997,
+      "text": "(*settings)[\"failIfExtra\"] = true;"
+    },
+    {
+      "file": "src\\lib_json\\json_reader.cpp",
+      "line": 2006,
+      "text": "(*settings)[\"collectComments\"] = true;"
+    },
+    {
+      "file": "src\\lib_json\\json_reader.cpp",
+      "line": 2007,
+      "text": "(*settings)[\"allowComments\"] = true;"
+    },
+    {
+      "file": "src\\lib_json\\json_reader.cpp",
+      "line": 2013,
+      "text": "(*settings)[\"stackLimit\"] = 256;"
+    },
+    {
+      "file": "src\\lib_json\\json_reader.cpp",
+      "line": 2014,
+      "text": "(*settings)[\"failIfExtra\"] = false;"
+    },
+    {
+      "file": "src\\lib_json\\json_reader.cpp",
+      "line": 2023,
+      "text": "(*settings)[\"allowComments\"] = false;"
+    },
+    {
+      "file": "src\\lib_json\\json_reader.cpp",
+      "line": 2029,
+      "text": "(*settings)[\"stackLimit\"] = 256;"
+    },
+    {
+      "file": "src\\lib_json\\json_reader.cpp",
+      "line": 2030,
+      "text": "(*settings)[\"failIfExtra\"] = true;"
+    },
+    {
+      "file": "src\\lib_json\\json_value.cpp",
+      "line": 88,
+      "text": "// The casts can lose precision, but we are looking only for"
+    },
+    {
+      "file": "src\\lib_json\\json_value.cpp",
+      "line": 1541,
+      "text": "// Always discard trailing newline, to aid indentation."
+    },
+    {
+      "file": "src\\lib_json\\json_writer.cpp",
+      "line": 64,
+      "text": "String valueToString(double value, bool useSpecialFloats,"
+    },
+    {
+      "file": "src\\lib_json\\json_writer.cpp",
+      "line": 65,
+      "text": "unsigned int precision, PrecisionType precisionType) {"
+    },
+    {
+      "file": "src\\lib_json\\json_writer.cpp",
+      "line": 71,
+      "text": "return useSpecialFloats ? \"NaN\" : \"null\";"
+    },
+    {
+      "file": "src\\lib_json\\json_writer.cpp",
+      "line": 73,
+      "text": "return useSpecialFloats ? \"-Infinity\" : \"-1e+9999\";"
+    },
+    {
+      "file": "src\\lib_json\\json_writer.cpp",
+      "line": 74,
+      "text": "return useSpecialFloats ? \"Infinity\" : \"1e+9999\";"
+    },
+    {
+      "file": "src\\lib_json\\json_writer.cpp",
+      "line": 81,
+      "text": "(precisionType == PrecisionType::significantDigits) ? \"%.*g\" : \"%.*f\","
+    },
+    {
+      "file": "src\\lib_json\\json_writer.cpp",
+      "line": 82,
+      "text": "precision, value);"
+    },
+    {
+      "file": "src\\lib_json\\json_writer.cpp",
+      "line": 102,
+      "text": "if (precisionType == PrecisionType::decimalPlaces) {"
+    },
+    {
+      "file": "src\\lib_json\\json_writer.cpp",
+      "line": 103,
+      "text": "buffer.erase(fixZerosInTheEnd(buffer.begin(), buffer.end(), precision),"
+    },
+    {
+      "file": "src\\lib_json\\json_writer.cpp",
+      "line": 111,
+      "text": "String valueToString(double value, unsigned int precision,"
+    },
+    {
+      "file": "src\\lib_json\\json_writer.cpp",
+      "line": 112,
+      "text": "PrecisionType precisionType) {"
+    },
+    {
+      "file": "src\\lib_json\\json_writer.cpp",
+      "line": 113,
+      "text": "return valueToString(value, false, precision, precisionType);"
+    },
+    {
+      "file": "src\\lib_json\\json_writer.cpp",
+      "line": 214,
+      "text": "bool emitUTF8 = false) {"
+    },
+    {
+      "file": "src\\lib_json\\json_writer.cpp",
+      "line": 260,
+      "text": "if (emitUTF8) {"
+    },
+    {
+      "file": "src\\lib_json\\json_writer.cpp",
+      "line": 311,
+      "text": "void FastWriter::dropNullPlaceholders() { dropNullPlaceholders_ = true; }"
+    },
+    {
+      "file": "src\\lib_json\\json_writer.cpp",
+      "line": 326,
+      "text": "if (!dropNullPlaceholders_)"
+    },
+    {
+      "file": "src\\lib_json\\json_writer.cpp",
+      "line": 591,
+      "text": "StyledStreamWriter::StyledStreamWriter(String indentation)"
+    },
+    {
+      "file": "src\\lib_json\\json_writer.cpp",
+      "line": 592,
+      "text": ": document_(nullptr), indentation_(std::move(indentation)),"
+    },
+    {
+      "file": "src\\lib_json\\json_writer.cpp",
+      "line": 765,
+      "text": "void StyledStreamWriter::indent() { indentString_ += indentation_; }"
+    },
+    {
+      "file": "src\\lib_json\\json_writer.cpp",
+      "line": 768,
+      "text": "assert(indentString_.size() >= indentation_.size());"
+    },
+    {
+      "file": "src\\lib_json\\json_writer.cpp",
+      "line": 769,
+      "text": "indentString_.resize(indentString_.size() - indentation_.size());"
+    },
+    {
+      "file": "src\\lib_json\\json_writer.cpp",
+      "line": 821,
+      "text": "BuiltStyledStreamWriter(String indentation, CommentStyle::Enum cs,"
+    },
+    {
+      "file": "src\\lib_json\\json_writer.cpp",
+      "line": 823,
+      "text": "String endingLineFeedSymbol, bool useSpecialFloats,"
+    },
+    {
+      "file": "src\\lib_json\\json_writer.cpp",
+      "line": 824,
+      "text": "bool emitUTF8, unsigned int precision,"
+    },
+    {
+      "file": "src\\lib_json\\json_writer.cpp",
+      "line": 825,
+      "text": "PrecisionType precisionType);"
+    },
+    {
+      "file": "src\\lib_json\\json_writer.cpp",
+      "line": 846,
+      "text": "String indentation_;"
+    },
+    {
+      "file": "src\\lib_json\\json_writer.cpp",
+      "line": 853,
+      "text": "bool useSpecialFloats_ : 1;"
+    },
+    {
+      "file": "src\\lib_json\\json_writer.cpp",
+      "line": 854,
+      "text": "bool emitUTF8_ : 1;"
+    },
+    {
+      "file": "src\\lib_json\\json_writer.cpp",
+      "line": 855,
+      "text": "unsigned int precision_;"
+    },
+    {
+      "file": "src\\lib_json\\json_writer.cpp",
+      "line": 856,
+      "text": "PrecisionType precisionType_;"
+    },
+    {
+      "file": "src\\lib_json\\json_writer.cpp",
+      "line": 859,
+      "text": "String indentation, CommentStyle::Enum cs, String colonSymbol,"
+    },
+    {
+      "file": "src\\lib_json\\json_writer.cpp",
+      "line": 860,
+      "text": "String nullSymbol, String endingLineFeedSymbol, bool useSpecialFloats,"
+    },
+    {
+      "file": "src\\lib_json\\json_writer.cpp",
+      "line": 861,
+      "text": "bool emitUTF8, unsigned int precision, PrecisionType precisionType)"
+    },
+    {
+      "file": "src\\lib_json\\json_writer.cpp",
+      "line": 862,
+      "text": ": rightMargin_(74), indentation_(std::move(indentation)), cs_(cs),"
+    },
+    {
+      "file": "src\\lib_json\\json_writer.cpp",
+      "line": 866,
+      "text": "useSpecialFloats_(useSpecialFloats), emitUTF8_(emitUTF8),"
+    },
+    {
+      "file": "src\\lib_json\\json_writer.cpp",
+      "line": 867,
+      "text": "precision_(precision), precisionType_(precisionType) {}"
+    },
+    {
+      "file": "src\\lib_json\\json_writer.cpp",
+      "line": 895,
+      "text": "pushValue(valueToString(value.asDouble(), useSpecialFloats_, precision_,"
+    },
+    {
+      "file": "src\\lib_json\\json_writer.cpp",
+      "line": 896,
+      "text": "precisionType_));"
+    },
+    {
+      "file": "src\\lib_json\\json_writer.cpp",
+      "line": 905,
+      "text": "valueToQuotedStringN(str, static_cast<size_t>(end - str), emitUTF8_));"
+    },
+    {
+      "file": "src\\lib_json\\json_writer.cpp",
+      "line": 929,
+      "text": "valueToQuotedStringN(name.data(), name.length(), emitUTF8_));"
+    },
+    {
+      "file": "src\\lib_json\\json_writer.cpp",
+      "line": 982,
+      "text": "if (!indentation_.empty())"
+    },
+    {
+      "file": "src\\lib_json\\json_writer.cpp",
+      "line": 986,
+      "text": "*sout_ << ((!indentation_.empty()) ? \", \" : \",\");"
+    },
+    {
+      "file": "src\\lib_json\\json_writer.cpp",
+      "line": 989,
+      "text": "if (!indentation_.empty())"
+    },
+    {
+      "file": "src\\lib_json\\json_writer.cpp",
+      "line": 1036,
+      "text": "if (!indentation_.empty()) {"
+    },
+    {
+      "file": "src\\lib_json\\json_writer.cpp",
+      "line": 1049,
+      "text": "void BuiltStyledStreamWriter::indent() { indentString_ += indentation_; }"
+    },
+    {
+      "file": "src\\lib_json\\json_writer.cpp",
+      "line": 1052,
+      "text": "assert(indentString_.size() >= indentation_.size());"
+    },
+    {
+      "file": "src\\lib_json\\json_writer.cpp",
+      "line": 1053,
+      "text": "indentString_.resize(indentString_.size() - indentation_.size());"
+    },
+    {
+      "file": "src\\lib_json\\json_writer.cpp",
+      "line": 1105,
+      "text": "const String indentation = settings_[\"indentation\"].asString();"
+    },
+    {
+      "file": "src\\lib_json\\json_writer.cpp",
+      "line": 1106,
+      "text": "const String cs_str = settings_[\"commentStyle\"].asString();"
+    },
+    {
+      "file": "src\\lib_json\\json_writer.cpp",
+      "line": 1107,
+      "text": "const String pt_str = settings_[\"precisionType\"].asString();"
+    },
+    {
+      "file": "src\\lib_json\\json_writer.cpp",
+      "line": 1109,
+      "text": "const bool dnp = settings_[\"dropNullPlaceholders\"].asBool();"
+    },
+    {
+      "file": "src\\lib_json\\json_writer.cpp",
+      "line": 1110,
+      "text": "const bool usf = settings_[\"useSpecialFloats\"].asBool();"
+    },
+    {
+      "file": "src\\lib_json\\json_writer.cpp",
+      "line": 1111,
+      "text": "const bool emitUTF8 = settings_[\"emitUTF8\"].asBool();"
+    },
+    {
+      "file": "src\\lib_json\\json_writer.cpp",
+      "line": 1112,
+      "text": "unsigned int pre = settings_[\"precision\"].asUInt();"
+    },
+    {
+      "file": "src\\lib_json\\json_writer.cpp",
+      "line": 1119,
+      "text": "throwRuntimeError(\"commentStyle must be 'All' or 'None'\");"
+    },
+    {
+      "file": "src\\lib_json\\json_writer.cpp",
+      "line": 1121,
+      "text": "PrecisionType precisionType(significantDigits);"
+    },
+    {
+      "file": "src\\lib_json\\json_writer.cpp",
+      "line": 1123,
+      "text": "precisionType = PrecisionType::significantDigits;"
+    },
+    {
+      "file": "src\\lib_json\\json_writer.cpp",
+      "line": 1125,
+      "text": "precisionType = PrecisionType::decimalPlaces;"
+    },
+    {
+      "file": "src\\lib_json\\json_writer.cpp",
+      "line": 1127,
+      "text": "throwRuntimeError(\"precisionType must be 'significant' or 'decimal'\");"
+    },
+    {
+      "file": "src\\lib_json\\json_writer.cpp",
+      "line": 1132,
+      "text": "} else if (indentation.empty()) {"
+    },
+    {
+      "file": "src\\lib_json\\json_writer.cpp",
+      "line": 1142,
+      "text": "return new BuiltStyledStreamWriter(indentation, cs, colonSymbol, nullSymbol,"
+    },
+    {
+      "file": "src\\lib_json\\json_writer.cpp",
+      "line": 1143,
+      "text": "endingLineFeedSymbol, usf, emitUTF8, pre,"
+    },
+    {
+      "file": "src\\lib_json\\json_writer.cpp",
+      "line": 1144,
+      "text": "precisionType);"
+    },
+    {
+      "file": "src\\lib_json\\json_writer.cpp",
+      "line": 1149,
+      "text": "\"indentation\","
+    },
+    {
+      "file": "src\\lib_json\\json_writer.cpp",
+      "line": 1150,
+      "text": "\"commentStyle\","
+    },
+    {
+      "file": "src\\lib_json\\json_writer.cpp",
+      "line": 1152,
+      "text": "\"dropNullPlaceholders\","
+    },
+    {
+      "file": "src\\lib_json\\json_writer.cpp",
+      "line": 1153,
+      "text": "\"useSpecialFloats\","
+    },
+    {
+      "file": "src\\lib_json\\json_writer.cpp",
+      "line": 1154,
+      "text": "\"emitUTF8\","
+    },
+    {
+      "file": "src\\lib_json\\json_writer.cpp",
+      "line": 1155,
+      "text": "\"precision\","
+    },
+    {
+      "file": "src\\lib_json\\json_writer.cpp",
+      "line": 1156,
+      "text": "\"precisionType\","
+    },
+    {
+      "file": "src\\lib_json\\json_writer.cpp",
+      "line": 1176,
+      "text": "(*settings)[\"commentStyle\"] = \"All\";"
+    },
+    {
+      "file": "src\\lib_json\\json_writer.cpp",
+      "line": 1177,
+      "text": "(*settings)[\"indentation\"] = \"\\t\";"
+    },
+    {
+      "file": "src\\lib_json\\json_writer.cpp",
+      "line": 1179,
+      "text": "(*settings)[\"dropNullPlaceholders\"] = false;"
+    },
+    {
+      "file": "src\\lib_json\\json_writer.cpp",
+      "line": 1180,
+      "text": "(*settings)[\"useSpecialFloats\"] = false;"
+    },
+    {
+      "file": "src\\lib_json\\json_writer.cpp",
+      "line": 1181,
+      "text": "(*settings)[\"emitUTF8\"] = false;"
+    },
+    {
+      "file": "src\\lib_json\\json_writer.cpp",
+      "line": 1182,
+      "text": "(*settings)[\"precision\"] = 17;"
+    },
+    {
+      "file": "src\\lib_json\\json_writer.cpp",
+      "line": 1183,
+      "text": "(*settings)[\"precisionType\"] = \"significant\";"
+    },
+    {
+      "file": "src\\test_lib_json\\fuzz.cpp",
+      "line": 29,
+      "text": "builder.settings_[\"failIfExtra\"] = (hash_settings & (1 << 0)) != 0;"
+    },
+    {
+      "file": "src\\test_lib_json\\fuzz.cpp",
+      "line": 30,
+      "text": "builder.settings_[\"allowComments\"] = (hash_settings & (1 << 1)) != 0;"
+    },
+    {
+      "file": "src\\test_lib_json\\fuzz.cpp",
+      "line": 39,
+      "text": "builder.settings_[\"collectComments\"] = (hash_settings & (1 << 9)) != 0;"
+    },
+    {
+      "file": "src\\test_lib_json\\fuzz.cpp",
+      "line": 44,
+      "text": "builder.settings_[\"stackLimit\"] = (hash_settings >> 16) & 0x3FF;"
+    },
+    {
+      "file": "src\\test_lib_json\\main.cpp",
+      "line": 565,
+      "text": "b.settings_[\"indentation\"] = \"\";"
+    },
+    {
+      "file": "src\\test_lib_json\\main.cpp",
+      "line": 2073,
+      "text": "wbuilder.settings_[\"commentStyle\"] = \"All\";"
+    },
+    {
+      "file": "src\\test_lib_json\\main.cpp",
+      "line": 2206,
+      "text": "b.settings_[\"useSpecialFloats\"] = true;"
+    },
+    {
+      "file": "src\\test_lib_json\\main.cpp",
+      "line": 2224,
+      "text": "JSONTEST_FIXTURE_LOCAL(ValueTest, precision) {"
+    },
+    {
+      "file": "src\\test_lib_json\\main.cpp",
+      "line": 2226,
+      "text": "b.settings_[\"precision\"] = 5;"
+    },
+    {
+      "file": "src\\test_lib_json\\main.cpp",
+      "line": 2243,
+      "text": "b.settings_[\"precision\"] = 1;"
+    },
+    {
+      "file": "src\\test_lib_json\\main.cpp",
+      "line": 2248,
+      "text": "b.settings_[\"precision\"] = 17;"
+    },
+    {
+      "file": "src\\test_lib_json\\main.cpp",
+      "line": 2254,
+      "text": "b.settings_[\"precision\"] = 24;"
+    },
+    {
+      "file": "src\\test_lib_json\\main.cpp",
+      "line": 2260,
+      "text": "b.settings_[\"precision\"] = 5;"
+    },
+    {
+      "file": "src\\test_lib_json\\main.cpp",
+      "line": 2261,
+      "text": "b.settings_[\"precisionType\"] = \"decimal\";"
+    },
+    {
+      "file": "src\\test_lib_json\\main.cpp",
+      "line": 2267,
+      "text": "b.settings_[\"precision\"] = 1;"
+    },
+    {
+      "file": "src\\test_lib_json\\main.cpp",
+      "line": 2268,
+      "text": "b.settings_[\"precisionType\"] = \"decimal\";"
+    },
+    {
+      "file": "src\\test_lib_json\\main.cpp",
+      "line": 2274,
+      "text": "b.settings_[\"precision\"] = 0;"
+    },
+    {
+      "file": "src\\test_lib_json\\main.cpp",
+      "line": 2275,
+      "text": "b.settings_[\"precisionType\"] = \"decimal\";"
+    },
+    {
+      "file": "src\\test_lib_json\\main.cpp",
+      "line": 2281,
+      "text": "b.settings_[\"precision\"] = 1;"
+    },
+    {
+      "file": "src\\test_lib_json\\main.cpp",
+      "line": 2282,
+      "text": "b.settings_[\"precisionType\"] = \"decimal\";"
+    },
+    {
+      "file": "src\\test_lib_json\\main.cpp",
+      "line": 2288,
+      "text": "b.settings_[\"precision\"] = 0;"
+    },
+    {
+      "file": "src\\test_lib_json\\main.cpp",
+      "line": 2289,
+      "text": "b.settings_[\"precisionType\"] = \"decimal\";"
+    },
+    {
+      "file": "src\\test_lib_json\\main.cpp",
+      "line": 2295,
+      "text": "b.settings_[\"precision\"] = 0;"
+    },
+    {
+      "file": "src\\test_lib_json\\main.cpp",
+      "line": 2296,
+      "text": "b.settings_[\"precisionType\"] = \"decimal\";"
+    },
+    {
+      "file": "src\\test_lib_json\\main.cpp",
+      "line": 2302,
+      "text": "b.settings_[\"precision\"] = 10;"
+    },
+    {
+      "file": "src\\test_lib_json\\main.cpp",
+      "line": 2303,
+      "text": "b.settings_[\"precisionType\"] = \"decimal\";"
+    },
+    {
+      "file": "src\\test_lib_json\\main.cpp",
+      "line": 2394,
+      "text": "JSONTEST_FIXTURE_LOCAL(FastWriterTest, dropNullPlaceholders) {"
+    },
+    {
+      "file": "src\\test_lib_json\\main.cpp",
+      "line": 2399,
+      "text": "writer.dropNullPlaceholders();"
+    },
+    {
+      "file": "src\\test_lib_json\\main.cpp",
+      "line": 2806,
+      "text": "wb.settings_[\"commentStyle\"] = \"None\";"
+    },
+    {
+      "file": "src\\test_lib_json\\main.cpp",
+      "line": 2808,
+      "text": "// When wb.settings_[\"commentStyle\"] = \"None\", the effect of"
+    },
+    {
+      "file": "src\\test_lib_json\\main.cpp",
+      "line": 2849,
+      "text": "JSONTEST_FIXTURE_LOCAL(StreamWriterTest, dropNullPlaceholders) {"
+    },
+    {
+      "file": "src\\test_lib_json\\main.cpp",
+      "line": 2852,
+      "text": "b.settings_[\"dropNullPlaceholders\"] = false;"
+    },
+    {
+      "file": "src\\test_lib_json\\main.cpp",
+      "line": 2854,
+      "text": "b.settings_[\"dropNullPlaceholders\"] = true;"
+    },
+    {
+      "file": "src\\test_lib_json\\main.cpp",
+      "line": 2863,
+      "text": "b.settings_[\"indentation\"] = \"\";"
+    },
+    {
+      "file": "src\\test_lib_json\\main.cpp",
+      "line": 2873,
+      "text": "JSONTEST_FIXTURE_LOCAL(StreamWriterTest, indentation) {"
+    },
+    {
+      "file": "src\\test_lib_json\\main.cpp",
+      "line": 2878,
+      "text": "b.settings_[\"indentation\"] = \"\";"
+    },
+    {
+      "file": "src\\test_lib_json\\main.cpp",
+      "line": 2881,
+      "text": "b.settings_[\"indentation\"] = \"\\t\";"
+    },
+    {
+      "file": "src\\test_lib_json\\main.cpp",
+      "line": 2931,
+      "text": "b.settings_[\"emitUTF8\"] = true;"
+    },
+    {
+      "file": "src\\test_lib_json\\main.cpp",
+      "line": 2939,
+      "text": "b.settings_[\"emitUTF8\"] = false;"
+    },
+    {
+      "file": "src\\test_lib_json\\main.cpp",
+      "line": 2981,
+      "text": "for (bool emitUTF8 : {true, false}) {"
+    },
+    {
+      "file": "src\\test_lib_json\\main.cpp",
+      "line": 2982,
+      "text": "b.settings_[\"emitUTF8\"] = emitUTF8;"
+    },
+    {
+      "file": "src\\test_lib_json\\main.cpp",
+      "line": 2985,
+      "text": "if (!emitUTF8 && i >= 0x80)"
+    },
+    {
+      "file": "src\\test_lib_json\\main.cpp",
+      "line": 2995,
+      "text": "// std::cout << \"emit=\" << emitUTF8 << \", i=\" << std::hex << i << std::dec"
+    },
+    {
+      "file": "src\\test_lib_json\\main.cpp",
+      "line": 3003,
+      "text": "<< \", emit=\" << emitUTF8 << \", i=\" << i << \", raw=\\\"\" << raw << \"\\\"\""
+    },
+    {
+      "file": "src\\test_lib_json\\main.cpp",
+      "line": 3023,
+      "text": "b.settings_[\"emitUTF8\"] = true;"
+    },
+    {
+      "file": "src\\test_lib_json\\main.cpp",
+      "line": 3027,
+      "text": "b.settings_[\"emitUTF8\"] = false;"
+    },
+    {
+      "file": "src\\test_lib_json\\main.cpp",
+      "line": 3614,
+      "text": "b.settings_[\"stackLimit\"] = 2;"
+    },
+    {
+      "file": "src\\test_lib_json\\main.cpp",
+      "line": 3623,
+      "text": "b.settings_[\"stackLimit\"] = 1;"
+    },
+    {
+      "file": "src\\test_lib_json\\main.cpp",
+      "line": 3640,
+      "text": "b.settings_[\"stackLimit\"] = 10;"
+    },
+    {
+      "file": "src\\test_lib_json\\main.cpp",
+      "line": 3650,
+      "text": "\"  Exceeded stackLimit for nested object and/or array values.\\n\");"
+    },
+    {
+      "file": "src\\test_lib_json\\main.cpp",
+      "line": 3661,
+      "text": "\"  Exceeded stackLimit for nested object and/or array values.\\n\");"
+    },
+    {
+      "file": "src\\test_lib_json\\main.cpp",
+      "line": 3707,
+      "text": "b.settings_[\"failIfExtra\"] = false;"
+    },
+    {
+      "file": "src\\test_lib_json\\main.cpp",
+      "line": 3716,
+      "text": "b.settings_[\"failIfExtra\"] = true;"
+    },
+    {
+      "file": "src\\test_lib_json\\main.cpp",
+      "line": 3739,
+      "text": "b.settings_[\"failIfExtra\"] = false;"
+    },
+    {
+      "file": "src\\test_lib_json\\main.cpp",
+      "line": 3757,
+      "text": "b.settings_[\"failIfExtra\"] = true;"
+    },
+    {
+      "file": "src\\test_lib_json\\main.cpp",
+      "line": 3772,
+      "text": "b.settings_[\"failIfExtra\"] = true;"
+    },
+    {
+      "file": "src\\test_lib_json\\main.cpp",
+      "line": 3785,
+      "text": "b.settings_[\"failIfExtra\"] = true;"
+    },
+    {
+      "file": "src\\test_lib_json\\main.cpp",
+      "line": 3797,
+      "text": "b.settings_[\"failIfExtra\"] = true;"
+    },
+    {
+      "file": "src\\test_lib_json\\main.cpp",
+      "line": 3808,
+      "text": "b.settings_[\"failIfExtra\"] = true;"
+    }
+  ],
+  "test_configuration": [
+    {
+      "file": "CMakeLists.txt",
+      "line": 69,
+      "text": "option(JSONCPP_WITH_TESTS \"Compile and (for jsoncpp_check) run JsonCpp test executables\" ON)"
+    },
+    {
+      "file": "CMakeLists.txt",
+      "line": 195,
+      "text": "if(JSONCPP_WITH_TESTS)"
+    },
+    {
+      "file": "CMakeLists.txt",
+      "line": 196,
+      "text": "enable_testing()"
+    },
+    {
+      "file": "example\\CMakeLists.txt",
+      "line": 23,
+      "text": "add_executable(${example} ${example}/${example}.cpp)"
+    },
+    {
+      "file": "src\\CMakeLists.txt",
+      "line": 2,
+      "text": "if(JSONCPP_WITH_TESTS)"
+    },
+    {
+      "file": "src\\jsontestrunner\\CMakeLists.txt",
+      "line": 12,
+      "text": "add_executable(jsontestrunner_exe"
+    },
+    {
+      "file": "src\\jsontestrunner\\CMakeLists.txt",
+      "line": 43,
+      "text": "add_test(NAME jsoncpp_readerwriter"
+    },
+    {
+      "file": "src\\jsontestrunner\\CMakeLists.txt",
+      "line": 47,
+      "text": "add_test(NAME jsoncpp_readerwriter_json_checker"
+    },
+    {
+      "file": "src\\test_lib_json\\CMakeLists.txt",
+      "line": 3,
+      "text": "add_executable(jsoncpp_test"
+    },
+    {
+      "file": "src\\test_lib_json\\CMakeLists.txt",
+      "line": 27,
+      "text": "add_test(NAME jsoncpp_test"
+    },
+    {
+      "file": "src\\test_lib_json\\CMakeLists.txt",
+      "line": 42,
+      "text": "add_executable(jsoncpp_patch_test json_patch_test.cpp)"
+    },
+    {
+      "file": "src\\test_lib_json\\CMakeLists.txt",
+      "line": 50,
+      "text": "add_test("
+    },
+    {
+      "file": "src\\test_lib_json\\CMakeLists.txt",
+      "line": 57,
+      "text": "add_executable(jsoncpp_merge_patch_test json_merge_patch_test.cpp)"
+    },
+    {
+      "file": "src\\test_lib_json\\CMakeLists.txt",
+      "line": 65,
+      "text": "add_test("
+    },
+    {
+      "file": "src\\test_lib_json\\CMakeLists.txt",
+      "line": 72,
+      "text": "add_executable(jsoncpp_lines_test json_lines_test.cpp)"
+    },
+    {
+      "file": "src\\test_lib_json\\CMakeLists.txt",
+      "line": 78,
+      "text": "add_test(NAME jsoncpp_lines_test COMMAND $<TARGET_FILE:jsoncpp_lines_test>)"
+    },
+    {
+      "file": "src\\test_lib_json\\CMakeLists.txt",
+      "line": 82,
+      "text": "add_executable(jsoncpp_diff_test json_diff_test.cpp)"
+    },
+    {
+      "file": "src\\test_lib_json\\CMakeLists.txt",
+      "line": 88,
+      "text": "add_test(NAME jsoncpp_diff_test COMMAND $<TARGET_FILE:jsoncpp_diff_test>)"
+    },
+    {
+      "file": "src\\test_lib_json\\CMakeLists.txt",
+      "line": 92,
+      "text": "add_executable(jsoncpp_projection_test json_projection_test.cpp)"
+    },
+    {
+      "file": "src\\test_lib_json\\CMakeLists.txt",
+      "line": 98,
+      "text": "add_test(NAME jsoncpp_projection_test COMMAND $<TARGET_FILE:jsoncpp_projection_test>)"
+    }
+  ],
+  "test_target": "jsoncpp_test",
+  "test_source_directory": "src/test_lib_json"
+}

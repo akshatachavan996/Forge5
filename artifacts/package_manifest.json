@@ -1,0 +1,36 @@
+{
+  "repository": "open-source-parsers/jsoncpp",
+  "base_commit": "93acc7b155048f1a66c43235cc205519f1e7a6ea",
+  "tasks": [
+    {
+      "id": "F001",
+      "package_generated": true,
+      "patch": "D:\\Forge5\\tasks\\task_01\\solution\\solution.patch",
+      "recorded_evidence": "10 passed, 0 failed in the initial feature-test log; repeatable execution remains unresolved."
+    },
+    {
+      "id": "F002",
+      "package_generated": true,
+      "patch": "D:\\Forge5\\tasks\\task_02\\solution\\solution.patch",
+      "recorded_evidence": "9 passed, 0 failed; executable returned exit code 0."
+    },
+    {
+      "id": "F003",
+      "package_generated": true,
+      "patch": "D:\\Forge5\\tasks\\task_03\\solution\\solution.patch",
+      "recorded_evidence": "Execution result not yet confirmed."
+    },
+    {
+      "id": "F004",
+      "package_generated": true,
+      "patch": "D:\\Forge5\\tasks\\task_04\\solution\\solution.patch",
+      "recorded_evidence": "Execution result not yet confirmed."
+    },
+    {
+      "id": "F005",
+      "package_generated": true,
+      "patch": "D:\\Forge5\\tasks\\task_05\\solution\\solution.patch",
+      "recorded_evidence": "Execution result not yet confirmed."
+    }
+  ]
+}

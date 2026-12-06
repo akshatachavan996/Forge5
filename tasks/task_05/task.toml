@@ -1,0 +1,9 @@
+[task]
+id = "F005"
+name = "Selective JSON Object Projection"
+repository = "open-source-parsers/jsoncpp"
+base_commit = "93acc7b155048f1a66c43235cc205519f1e7a6ea"
+license = "MIT"
+language = "C++"
+feature_scope = "Forge5 JSON Pointer projection contract"
+feature_test_target = "jsoncpp_projection_test"

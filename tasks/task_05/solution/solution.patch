@@ -1,0 +1,130 @@
+diff --git a/include/json/json_projection.h b/include/json/json_projection.h
+new file mode 100644
+index 0000000..517b1ad
+--- /dev/null
++++ b/include/json/json_projection.h
+@@ -0,0 +1,8 @@
++#ifndef JSON_JSON_PROJECTION_H_INCLUDED
++#define JSON_JSON_PROJECTION_H_INCLUDED
++#include "value.h"
++namespace Json {
++JSON_API bool projectJsonValue(const Value& source, const Value& paths,
++                               Value& result, String* error = nullptr);
++}
++#endif
+diff --git a/src/lib_json/CMakeLists.txt b/src/lib_json/CMakeLists.txt
+index 7197ba7..e629672 100644
+--- a/src/lib_json/CMakeLists.txt
++++ b/src/lib_json/CMakeLists.txt
+@@ -36,6 +36,7 @@ set(PUBLIC_HEADERS
+     ${JSONCPP_INCLUDE_DIR}/json/version.h
+     ${JSONCPP_INCLUDE_DIR}/json/writer.h
+     ${JSONCPP_INCLUDE_DIR}/json/assertions.h
++    ${JSONCPP_INCLUDE_DIR}/json/json_projection.h
+ )
+ 
+ source_group("Public API" FILES ${PUBLIC_HEADERS})
+@@ -46,6 +47,7 @@ set(JSONCPP_SOURCES
+     json_valueiterator.inl
+     json_value.cpp
+     json_writer.cpp
++    json_projection.cpp
+ )
+ 
+ # Install instructions for this target
+diff --git a/src/lib_json/json_projection.cpp b/src/lib_json/json_projection.cpp
+new file mode 100644
+index 0000000..2c8afbb
+--- /dev/null
++++ b/src/lib_json/json_projection.cpp
+@@ -0,0 +1,90 @@
++#include "json/json_projection.h"
++#include <vector>
++
++namespace Json {
++namespace {
++bool failProjection(String* error, const String& message) {
++    if (error) *error = message;
++    return false;
++}
++
++bool decode(const String& path, std::vector<String>& tokens,
++            String* error) {
++    tokens.clear();
++    if (path.empty()) return true;
++    if (path[0] != '/')
++        return failProjection(error, "Projection path must start with '/'");
++
++    size_t start = 1;
++    while (true) {
++        size_t end = path.find('/', start);
++        String token = path.substr(
++            start, end == String::npos ? String::npos : end - start);
++        String decoded;
++
++        for (size_t i = 0; i < token.size(); ++i) {
++            if (token[i] != '~') decoded += token[i];
++            else {
++                if (++i >= token.size())
++                    return failProjection(error, "Invalid pointer escape");
++                if (token[i] == '0') decoded += '~';
++                else if (token[i] == '1') decoded += '/';
++                else return failProjection(error, "Invalid pointer escape");
++            }
++        }
++        tokens.push_back(decoded);
++        if (end == String::npos) break;
++        start = end + 1;
++    }
++    return true;
++}
++}
++
++bool projectJsonValue(const Value& source, const Value& paths,
++                      Value& result, String* error) {
++    if (error) error->clear();
++    if (!paths.isArray())
++        return failProjection(error, "Projection paths must be an array");
++
++    Value projected(objectValue);
++
++    for (ArrayIndex i = 0; i < paths.size(); ++i) {
++        if (!paths[i].isString())
++            return failProjection(error, "Each projection path must be a string");
++
++        std::vector<String> tokens;
++        if (!decode(paths[i].asString(), tokens, error))
++            return false;
++
++        if (tokens.empty()) {
++            result = source;
++            return true;
++        }
++
++        const Value* current = &source;
++        Value* destination = &projected;
++
++        for (size_t j = 0; j < tokens.size(); ++j) {
++            const String& key = tokens[j];
++
++            if (!current->isObject() || !current->isMember(key))
++                return failProjection(error, "Projection path does not exist");
++
++            const Value& selected = (*current)[key];
++
++            if (j + 1 == tokens.size()) {
++                (*destination)[key] = selected;
++            } else {
++                if (!(*destination)[key].isObject())
++                    (*destination)[key] = Value(objectValue);
++
++                destination = &((*destination)[key]);
++                current = &selected;
++            }
++        }
++    }
++
++    result = projected;
++    return true;
++}
++}

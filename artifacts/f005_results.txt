@@ -1,0 +1,9 @@
+[PASS] Project selected nested fields
+[PASS] Exclude unselected fields
+[PASS] Empty pointer selects entire document
+[PASS] Missing path fails without partial result
+[PASS] Decode escaped pointer tokens
+
+F005 RESULTS
+Passed: 5
+Failed: 0

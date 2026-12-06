@@ -1,0 +1,10 @@
+[PASS] Parse object, array and string records
+[PASS] Write newline-delimited records
+[PASS] Round-trip records
+[PASS] Empty input produces empty array
+[PASS] Reject malformed line without partial result
+[PASS] Reject non-array writer input atomically
+
+F003 RESULTS
+Passed: 6
+Failed: 0

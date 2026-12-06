@@ -1,0 +1,17 @@
+F001 MAIN STARTED
+[PASS] Add object member
+[PASS] Remove object member
+[PASS] Replace object member
+[PASS] Test operation succeeds for equal values
+[PASS] Copy object member
+[PASS] Move object member
+[PASS] Insert array element at index
+[PASS] Decode escaped JSON Pointer tokens
+[PASS] Failed patch preserves target and result
+[PASS] Reject non-array patch document
+
+============================
+F001 TEST RESULTS
+Passed: 10
+Failed: 0
+============================

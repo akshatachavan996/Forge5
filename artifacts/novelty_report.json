@@ -1,0 +1,208 @@
+{
+  "project": "Forge5",
+  "repository": "open-source-parsers/jsoncpp",
+  "base_commit": "93acc7b155048f1a66c43235cc205519f1e7a6ea",
+  "working_tree": "modified",
+  "generated_at": "2026-12-06T15:43:59.248250+00:00",
+  "scanned_file_count": 306,
+  "scan_scope": [
+    ".cc",
+    ".cmake",
+    ".cpp",
+    ".cxx",
+    ".h",
+    ".hpp",
+    ".json",
+    ".md",
+    ".py",
+    ".txt"
+  ],
+  "method": "case-insensitive regex screening",
+  "limitations": [
+    "Text matching cannot prove feature absence.",
+    "A match may be documentation or an unrelated use.",
+    "Different names may describe equivalent functionality.",
+    "Manual source, API and test review is required."
+  ],
+  "candidates": [
+    {
+      "id": "F001",
+      "name": "RFC 6902 JSON Patch",
+      "description": "Apply a sequence of standard JSON Patch operations, including add, remove, replace, move, copy and test.",
+      "search_patterns": [
+        "\\bJsonPatch\\b",
+        "\\bJSON\\s+Patch\\b",
+        "\\bPatchOperation\\b",
+        "\\bapplyPatch\\b",
+        "\\bpatch operation\\b"
+      ],
+      "status": "possible_overlap_review_required",
+      "match_count": 2,
+      "evidence": [
+        {
+          "pattern": "\\bJSON\\s+Patch\\b",
+          "file": "include\\json\\json_patch.h",
+          "line": 9,
+          "excerpt": "* Applies an RFC 6902 JSON Patch document."
+        },
+        {
+          "pattern": "\\bJSON\\s+Patch\\b",
+          "file": "src\\test_lib_json\\CMakeLists.txt",
+          "line": 41,
+          "excerpt": "# Forge5: JSON Patch feature tests"
+        }
+      ],
+      "manual_review_required": true
+    },
+    {
+      "id": "F002",
+      "name": "RFC 7396 JSON Merge Patch",
+      "description": "Apply a merge-patch document to a JSON value, including recursive object merging and null-based removal.",
+      "search_patterns": [
+        "\\bMergePatch\\b",
+        "\\bJSON\\s+Merge\\s+Patch\\b",
+        "\\bmergePatch\\b",
+        "\\bapplyMergePatch\\b",
+        "\\bmerge.patch\\b"
+      ],
+      "status": "possible_overlap_review_required",
+      "match_count": 13,
+      "evidence": [
+        {
+          "pattern": "\\bapplyMergePatch\\b",
+          "file": "include\\json\\json_merge_patch.h",
+          "line": 8,
+          "excerpt": "JSON_API Value applyMergePatch("
+        },
+        {
+          "pattern": "\\bapplyMergePatch\\b",
+          "file": "src\\lib_json\\json_merge_patch.cpp",
+          "line": 37,
+          "excerpt": "Value applyMergePatch(const Value& target, const Value& patch) {"
+        },
+        {
+          "pattern": "\\bJSON\\s+Merge\\s+Patch\\b",
+          "file": "src\\test_lib_json\\CMakeLists.txt",
+          "line": 56,
+          "excerpt": "# Forge5: JSON Merge Patch feature tests"
+        },
+        {
+          "pattern": "\\bmerge.patch\\b",
+          "file": "src\\test_lib_json\\CMakeLists.txt",
+          "line": 56,
+          "excerpt": "# Forge5: JSON Merge Patch feature tests"
+        },
+        {
+          "pattern": "\\bapplyMergePatch\\b",
+          "file": "src\\test_lib_json\\json_merge_patch_test.cpp",
+          "line": 35,
+          "excerpt": "Value result = Json::applyMergePatch(target, patch);"
+        },
+        {
+          "pattern": "\\bapplyMergePatch\\b",
+          "file": "src\\test_lib_json\\json_merge_patch_test.cpp",
+          "line": 53,
+          "excerpt": "Value result = Json::applyMergePatch(target, patch);"
+        },
+        {
+          "pattern": "\\bapplyMergePatch\\b",
+          "file": "src\\test_lib_json\\json_merge_patch_test.cpp",
+          "line": 72,
+          "excerpt": "Value result = Json::applyMergePatch(target, patch);"
+        },
+        {
+          "pattern": "\\bapplyMergePatch\\b",
+          "file": "src\\test_lib_json\\json_merge_patch_test.cpp",
+          "line": 92,
+          "excerpt": "Value result = Json::applyMergePatch(target, patch);"
+        },
+        {
+          "pattern": "\\bapplyMergePatch\\b",
+          "file": "src\\test_lib_json\\json_merge_patch_test.cpp",
+          "line": 106,
+          "excerpt": "Value result = Json::applyMergePatch(target, patch);"
+        },
+        {
+          "pattern": "\\bapplyMergePatch\\b",
+          "file": "src\\test_lib_json\\json_merge_patch_test.cpp",
+          "line": 118,
+          "excerpt": "Value result = Json::applyMergePatch(target, patch);"
+        },
+        {
+          "pattern": "\\bapplyMergePatch\\b",
+          "file": "src\\test_lib_json\\json_merge_patch_test.cpp",
+          "line": 133,
+          "excerpt": "Value result = Json::applyMergePatch(target, patch);"
+        },
+        {
+          "pattern": "\\bapplyMergePatch\\b",
+          "file": "src\\test_lib_json\\json_merge_patch_test.cpp",
+          "line": 150,
+          "excerpt": "Json::applyMergePatch(target, patch);"
+        },
+        {
+          "pattern": "\\bapplyMergePatch\\b",
+          "file": "src\\test_lib_json\\json_merge_patch_test.cpp",
+          "line": 164,
+          "excerpt": "Value result = Json::applyMergePatch(target, patch);"
+        }
+      ],
+      "manual_review_required": true
+    },
+    {
+      "id": "F003",
+      "name": "JSON Lines reader and writer",
+      "description": "Read and write newline-delimited JSON records, supporting multiple independent JSON values in one stream.",
+      "search_patterns": [
+        "\\bJsonLines\\b",
+        "\\bJSON\\s+Lines\\b",
+        "\\bNDJSON\\b",
+        "\\bJSONL\\b",
+        "\\bnewline.delimited\\s+JSON\\b"
+      ],
+      "status": "possible_overlap_review_required",
+      "match_count": 1,
+      "evidence": [
+        {
+          "pattern": "\\bJSON\\s+Lines\\b",
+          "file": "src\\lib_json\\json_lines.cpp",
+          "line": 61,
+          "excerpt": "return failLines(error, \"JSON Lines output requires an array\");"
+        }
+      ],
+      "manual_review_required": true
+    },
+    {
+      "id": "F004",
+      "name": "JSON value difference generator",
+      "description": "Compare two Json::Value trees and produce a structured description of added, removed and changed values.",
+      "search_patterns": [
+        "\\bJsonDiff\\b",
+        "\\bValueDiff\\b",
+        "\\bgenerateDiff\\b",
+        "\\bJSON\\s+diff\\b",
+        "\\bvalue\\s+difference\\b"
+      ],
+      "status": "no_direct_match_manual_review_required",
+      "match_count": 0,
+      "evidence": [],
+      "manual_review_required": true
+    },
+    {
+      "id": "F005",
+      "name": "Selective JSON object projection",
+      "description": "Create a new JSON value containing only selected object members, with explicit handling of nested paths and missing keys.",
+      "search_patterns": [
+        "\\bJsonProjection\\b",
+        "\\bprojectValue\\b",
+        "\\bfield\\s+projection\\b",
+        "\\bobject\\s+projection\\b",
+        "\\bselectMembers\\b"
+      ],
+      "status": "no_direct_match_manual_review_required",
+      "match_count": 0,
+      "evidence": [],
+      "manual_review_required": true
+    }
+  ]
+}
